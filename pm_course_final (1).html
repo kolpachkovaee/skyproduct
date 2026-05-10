@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Курс Product Management — Колпачкова Елизавета</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#e8edf2; --card:#fff; --card2:#eef1f6; --surface:#f2f5f9;
+  --text:#1a2030; --t2:#4a5568; --t3:#8896aa;
+  --blue:#3b7dd8; --teal:#2d9b8a; --accent:#4b8ef5;
+  --bd:rgba(59,125,216,.15);
+  --r:16px; --r2:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+a{color:var(--blue);text-decoration:none;}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+@keyframes blob{0%,100%{border-radius:60% 40% 55% 45%/50% 60% 40% 50%;}50%{border-radius:40% 60% 45% 55%/60% 40% 50% 40%;}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+@keyframes shimmer{0%{background-position:-400px 0;}100%{background-position:400px 0;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+.fade-up{animation:fadeUp .6s ease both;}
+.fade-up-2{animation:fadeUp .6s .12s ease both;}
+.fade-up-3{animation:fadeUp .6s .24s ease both;}
+
+/* ── COVER ── */
+.cover{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 0 60px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#e2e9f0 0%,#dce5ef 100%);
+}
+.cblob{
+  position:absolute;border-radius:60% 40% 55% 45%/50% 60% 40% 50%;
+  animation:blob 9s ease-in-out infinite;pointer-events:none;
+}
+.cb1{top:-10%;right:-8%;width:min(600px,80vw);height:min(600px,80vw);
+  background:radial-gradient(circle,rgba(75,142,245,.22),transparent 65%);}
+.cb2{bottom:-12%;left:-8%;width:min(480px,65vw);height:min(480px,65vw);
+  background:radial-gradient(circle,rgba(45,155,138,.18),transparent 65%);animation-delay:-4s;}
+.ci{max-width:1060px;margin:0 auto;padding:0 clamp(20px,5vw,48px);width:100%;}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--blue);
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--blue);}
+.cover-h1{font-family:'Syne',sans-serif;font-size:clamp(42px,9vw,100px);font-weight:800;
+  line-height:.96;letter-spacing:-2px;color:var(--text);margin-bottom:20px;}
+.cover-h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cover-sub{font-size:clamp(14px,2vw,17px);color:var(--t2);max-width:520px;margin-bottom:12px;font-weight:300;line-height:1.6;}
+.author-line{font-size:13px;color:var(--t3);margin-bottom:36px;}
+.author-line strong{color:var(--t2);}
+.cstats{display:flex;gap:0;max-width:520px;background:rgba(255,255,255,.55);
+  backdrop-filter:blur(12px);border:1px solid rgba(75,142,245,.2);border-radius:var(--r);overflow:hidden;}
+.cs{flex:1;padding:16px 12px;text-align:center;border-right:1px solid rgba(75,142,245,.12);}
+.cs:last-child{border-right:none;}
+.cs-n{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--text);line-height:1;}
+.cs-l{font-size:10px;color:var(--t3);margin-top:3px;letter-spacing:.5px;text-transform:uppercase;}
+
+/* ── NAV ── */
+.nav-wrap{background:rgba(232,237,242,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:200;}
+.nav{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,48px);
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nb{padding:12px clamp(10px,2vw,16px);font-size:12px;font-weight:500;color:var(--t3);
+  cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;
+  background:none;border-top:none;border-left:none;border-right:none;
+  font-family:'DM Sans',sans-serif;transition:all .2s;}
+.nb:hover,.nb.on{color:var(--blue);border-bottom-color:var(--blue);}
+.nb .lock-icon{font-size:9px;margin-left:3px;opacity:.6;}
+
+/* ── PAGE ── */
+.page{max-width:1060px;margin:0 auto;padding:0 clamp(20px,5vw,48px) 100px;}
+
+/* ── SECTION ── */
+.sec{padding-top:72px;}
+.sec-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--blue);
+  margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.sec-label::before{content:'';display:block;width:18px;height:1px;background:var(--blue);}
+.sec-h{font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,44px);font-weight:800;
+  letter-spacing:-1px;line-height:1.06;color:var(--text);margin-bottom:10px;}
+.sec-h em{font-style:normal;background:linear-gradient(120deg,var(--accent),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sec-desc{font-size:clamp(14px,2vw,16px);color:var(--t2);max-width:600px;margin-bottom:36px;font-weight:300;line-height:1.65;}
+h2{font-family:'Syne',sans-serif;font-size:clamp(17px,2.5vw,21px);font-weight:700;
+  letter-spacing:-.4px;color:var(--text);margin:44px 0 14px;}
+h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3);margin:28px 0 10px;}
+p{color:var(--t2);margin-bottom:14px;line-height:1.75;}
+
+/* ── GRID ── */
+.g{display:grid;gap:12px;margin:16px 0;}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.g23{grid-template-columns:2fr 3fr;}
+.g32{grid-template-columns:3fr 2fr;}
+@media(max-width:700px){.g2,.g3,.g4,.g23,.g32{grid-template-columns:1fr;}}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr);}.g3{grid-template-columns:repeat(2,1fr);}}
+
+/* ── CARDS ── */
+.card{background:var(--card);border-radius:var(--r);padding:22px;
+  border:1px solid var(--bd);transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,32,48,.08);}
+.card-dark{background:var(--text);color:#fff!important;border:none;}
+.card-dark p,.card-dark .lbl,.card-dark .card-body{color:rgba(255,255,255,.65)!important;}
+.card-dark .card-title{color:#fff!important;}
+.card-blue{background:linear-gradient(135deg,#1a4a8a,#3b7dd8);border:none;}
+.card-blue *{color:#fff!important;}
+.card-teal{background:linear-gradient(135deg,#1a6b60,#2d9b8a);border:none;}
+.card-teal *{color:#fff!important;}
+.card-spot{background:var(--card2);border:1px solid var(--bd);}
+.lbl{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);margin-bottom:8px;display:block;}
+.card-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.25;}
+.card-body{font-size:13px;color:var(--t2);line-height:1.6;}
+
+/* ── EXAMPLE BOX ── */
+.ex{background:rgba(59,125,216,.05);border:1px solid rgba(59,125,216,.15);
+  border-left:3px solid var(--blue);border-radius:0 var(--r2) var(--r2) 0;
+  padding:16px 18px;margin:14px 0;}
+.ex-l{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;}
+.ex p{font-size:13px;color:var(--text);line-height:1.65;margin:0;}
+.ex p+p{margin-top:6px;}
+
+/* ── RU EXAMPLE ── */
+.ex-ru{background:rgba(45,155,138,.05);border-left:3px solid var(--teal);
+  border:1px solid rgba(45,155,138,.15);border-left:3px solid var(--teal);
+  border-radius:0 var(--r2) var(--r2) 0;padding:16px 18px;margin:14px 0;}
+.ex-ru .ex-l{color:var(--teal);}
+.ex-ru p{font-size:13px;color:var(--text);line-height:1.65;margin:0;}
+.ex-ru p+p{margin-top:6px;}
+
+/* ── ASSOC ── */
+.assoc{background:linear-gradient(135deg,#1a2d45,#1e3a5a);border-radius:var(--r);
+  padding:24px;margin:16px 0;display:flex;gap:16px;align-items:flex-start;}
+.assoc-icon{font-size:30px;line-height:1;flex-shrink:0;margin-top:2px;}
+.assoc-body{color:rgba(255,255,255,.88);font-size:14px;line-height:1.7;}
+.assoc-body strong{display:block;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:6px;color:#fff;}
+
+/* ── TABLE ── */
+.tbl{overflow-x:auto;margin:16px 0;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);
+  border-radius:var(--r);overflow:hidden;border:1px solid var(--bd);min-width:480px;}
+thead tr{background:linear-gradient(90deg,rgba(59,125,216,.08),rgba(45,155,138,.05));}
+th{padding:10px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--t2);border-bottom:1px solid var(--bd);}
+td{padding:10px 14px;border-bottom:1px solid rgba(59,125,216,.07);color:var(--t2);line-height:1.55;vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+
+/* ── STEPS ── */
+.steps{margin:16px 0;}
+.step{display:flex;gap:14px;margin-bottom:18px;}
+.step-n{width:28px;height:28px;flex-shrink:0;margin-top:2px;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  border-radius:50%;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  color:#fff;display:flex;align-items:center;justify-content:center;}
+.step-b h4{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;font-family:'Syne',sans-serif;}
+.step-b p{font-size:13px;color:var(--t2);margin:0;line-height:1.55;}
+
+/* ── FORMULA ── */
+.formula{background:linear-gradient(135deg,#1a2d45,#1e3a5a);border-radius:var(--r2);
+  padding:16px 20px;margin:14px 0;font-family:'Courier New',monospace;font-size:14px;
+  font-weight:600;color:#7ecfff;text-align:center;}
+.fn{font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(255,255,255,.45);font-weight:300;display:block;margin-top:6px;}
+
+/* ── QUOTE ── */
+blockquote{padding:18px 22px;margin:16px 0;background:var(--card);border-radius:var(--r2);
+  border-left:3px solid var(--blue);font-size:14px;font-style:italic;color:var(--text);line-height:1.7;position:relative;}
+blockquote::before{content:'"';position:absolute;top:4px;left:14px;font-size:44px;
+  font-family:'Syne',sans-serif;color:var(--blue-l,#c5d9f5);line-height:1;font-style:normal;}
+blockquote cite{font-style:normal;font-size:11px;color:var(--blue);display:block;margin-top:8px;
+  font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+
+/* ── ACCORDION ── */
+.acc{margin:14px 0;}
+.ai{border:1px solid var(--bd);border-radius:var(--r2);margin-bottom:4px;overflow:hidden;background:var(--card);}
+.ah{padding:13px 16px;font-size:14px;font-weight:500;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;color:var(--text);user-select:none;}
+.ah:hover{background:var(--card2);}
+.aa{font-size:10px;color:var(--t3);transition:transform .2s;flex-shrink:0;margin-left:12px;}
+.ab{font-size:13.5px;line-height:1.75;color:var(--t2);max-height:0;overflow:hidden;transition:max-height .35s ease,padding .2s;}
+.ai.open .ab{max-height:1200px;padding:4px 16px 18px;}
+.ai.open .aa{transform:rotate(180deg);}
+
+/* ── VS ── */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+@media(max-width:520px){.vs{grid-template-columns:1fr;}}
+.vsg{background:rgba(45,155,138,.07);border:1px solid rgba(45,155,138,.2);border-radius:var(--r);padding:18px;}
+.vsr{background:rgba(180,60,60,.06);border:1px solid rgba(180,60,60,.18);border-radius:var(--r);padding:18px;}
+.vsg h4{color:var(--teal);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.vsr h4{color:#b43c3c;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.vsg li,.vsr li{font-size:13px;margin-bottom:5px;list-style:none;padding-left:16px;position:relative;color:var(--t2);}
+.vsg li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-weight:700;}
+.vsr li::before{content:'✗';position:absolute;left:0;color:#b43c3c;font-weight:700;}
+
+/* ── FUNNEL ── */
+.funnel{margin:16px 0;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.fs{border-radius:var(--r2);padding:12px 16px;font-size:13px;font-weight:500;text-align:center;color:#fff;}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:linear-gradient(90deg,transparent,rgba(75,142,245,.2),transparent);margin:72px 0 0;}
+
+/* ── ILLUSTRATION ── */
+.illo{border-radius:var(--r);overflow:hidden;background:var(--card);
+  border:1px solid var(--bd);margin:16px 0;}
+.illo svg{display:block;width:100%;}
+
+/* ── QUIZ ── */
+.quiz{
+  background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);
+  padding:clamp(20px,4vw,28px);margin:36px 0 0;
+  position:relative;overflow:hidden;
+}
+.quiz::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.qbadge{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;}
+.qtitle{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+.qblock{margin-bottom:20px;}
+.qtext{font-size:14px;font-weight:500;color:var(--text);margin-bottom:10px;line-height:1.6;}
+.qopts{display:flex;flex-direction:column;gap:6px;}
+.qopt{
+  padding:10px 14px;border-radius:var(--r2);border:1.5px solid var(--bd);
+  background:var(--surface);font-size:13px;color:var(--text);
+  cursor:pointer;transition:all .18s;text-align:left;
+  display:flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif;
+}
+.qopt:hover:not(.disabled){border-color:var(--blue);background:rgba(75,142,245,.06);}
+.qopt.correct{border-color:#2d9b8a!important;background:rgba(45,155,138,.1)!important;}
+.qopt.wrong{border-color:#c0392b!important;background:rgba(192,57,43,.08)!important;}
+.qopt.disabled{cursor:default;pointer-events:none;}
+.qcircle{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--bd);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .2s;}
+.qopt.correct .qcircle{background:#2d9b8a;border-color:#2d9b8a;color:#fff;}
+.qopt.wrong .qcircle{background:#c0392b;border-color:#c0392b;color:#fff;}
+.qfb{font-size:13px;line-height:1.6;padding:12px 14px;border-radius:var(--r2);
+  margin-top:8px;display:none;}
+.qfb.show{display:block;}
+.qfb.ok{background:rgba(45,155,138,.1);color:#155e4a;border-left:3px solid #2d9b8a;}
+.qfb.bad{background:rgba(192,57,43,.07);color:#7a1a10;border-left:3px solid #c0392b;}
+.qscore{margin-top:16px;padding:12px 16px;background:var(--surface);border-radius:var(--r2);
+  font-size:13px;color:var(--t2);display:none;text-align:center;}
+.qscore.show{display:block;}
+.qscore strong{font-family:'Syne',sans-serif;color:var(--text);font-size:15px;}
+
+/* ── PAYWALL ── */
+.paywall-section{position:relative;margin-top:0;}
+.pw-blur{
+  max-height:200px;overflow:hidden;
+  filter:blur(5px);pointer-events:none;user-select:none;
+  opacity:.5;
+}
+.pw-overlay{
+  background:linear-gradient(180deg,rgba(232,237,242,0) 0%,var(--bg) 45%);
+  padding-top:100px;padding-bottom:60px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.pw-box{
+  background:var(--card);border:1px solid rgba(75,142,245,.2);
+  border-radius:24px;padding:clamp(24px,5vw,40px);
+  max-width:460px;width:100%;text-align:center;
+  box-shadow:0 16px 48px rgba(26,32,48,.1);
+  position:relative;overflow:hidden;
+}
+.pw-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));}
+.pw-icon{font-size:38px;margin-bottom:14px;}
+.pw-title{font-family:'Syne',sans-serif;font-size:clamp(18px,3vw,23px);font-weight:800;
+  letter-spacing:-.5px;color:var(--text);margin-bottom:8px;}
+.pw-sub{font-size:14px;color:var(--t2);line-height:1.6;margin-bottom:20px;}
+.pw-price{font-family:'Syne',sans-serif;font-size:clamp(32px,6vw,42px);font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:4px;}
+.pw-note{font-size:11px;color:var(--t3);margin-bottom:20px;}
+.pw-features{display:flex;flex-direction:column;gap:6px;margin-bottom:22px;text-align:left;}
+.pw-feat{font-size:13px;color:var(--t2);padding:7px 12px;background:var(--surface);
+  border-radius:8px;display:flex;align-items:center;gap:8px;}
+.pw-feat::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;}
+.btn-tg{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,#1d96e8,#0d79c0);color:#fff;
+  font-size:14px;font-weight:600;padding:14px 22px;border-radius:12px;
+  border:none;cursor:pointer;width:100%;margin-bottom:16px;
+  font-family:'DM Sans',sans-serif;transition:opacity .2s;text-decoration:none;
+}
+.btn-tg:hover{opacity:.88;color:#fff;}
+.pw-div{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:11px;color:var(--t3);}
+.pw-div::before,.pw-div::after{content:'';flex:1;height:1px;background:var(--bd);}
+.pw-row{display:flex;gap:8px;}
+.pw-input{
+  flex:1;padding:12px 14px;border:1.5px solid var(--bd);border-radius:var(--r2);
+  font-size:14px;font-family:'DM Sans',sans-serif;background:var(--surface);
+  color:var(--text);outline:none;transition:border-color .2s;
+}
+.pw-input:focus{border-color:var(--blue);}
+.pw-input::placeholder{color:var(--t3);}
+.btn-unlock{
+  padding:12px 18px;background:linear-gradient(135deg,var(--blue),var(--teal));
+  color:#fff;font-size:13px;font-weight:600;border:none;border-radius:var(--r2);
+  cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s;white-space:nowrap;
+}
+.btn-unlock:hover{opacity:.88;}
+.pw-err{font-size:12px;color:#c0392b;margin-top:8px;min-height:16px;display:none;}
+.pw-err.show{display:block;}
+
+/* ── PRACTICE BLOCK ── */
+.practice{
+  background:linear-gradient(135deg,#111a2e,#1a2d48);
+  border-radius:24px;padding:clamp(24px,5vw,40px);margin:32px 0 0;
+}
+.prac-head{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+.prac-badge{background:rgba(75,142,245,.25);color:var(--accent);
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;border:1px solid rgba(75,142,245,.3);}
+.prac-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#fff;}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.case-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:20px;transition:background .2s;}
+.case-card:hover{background:rgba(255,255,255,.1);}
+.case-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(75,142,245,.9);margin-bottom:10px;display:block;}
+.case-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3;}
+.case-body{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.6;}
+.case-task{background:rgba(75,142,245,.12);border:1px solid rgba(75,142,245,.25);
+  border-radius:8px;padding:10px 12px;margin-top:10px;font-size:12px;color:rgba(255,255,255,.8);}
+.case-task strong{color:var(--accent);display:block;margin-bottom:3px;font-size:10px;letter-spacing:1px;text-transform:uppercase;}
+
+/* ── BOOK ── */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:16px 0;}
+.bcard{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;display:flex;gap:14px;}
+.bspine{width:44px;height:60px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.bi h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;line-height:1.3;}
+.bi .auth{font-size:11px;color:var(--t3);font-weight:500;margin-bottom:6px;}
+.bi p{font-size:12px;color:var(--t2);line-height:1.55;margin:0;}
+
+/* ── COURSE CARD ── */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px;margin:16px 0;}
+.ccard{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:20px;}
+.ctag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:10px;}
+.ct-free{background:rgba(45,155,138,.12);color:var(--teal);}
+.ct-paid{background:rgba(59,125,216,.12);color:var(--blue);}
+.ct-adv{background:rgba(90,106,130,.12);color:var(--t2);}
+.ccard h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.ccard .plat{font-size:11px;color:var(--t3);font-weight:500;margin-bottom:8px;}
+.ccard p{font-size:12.5px;color:var(--t2);line-height:1.55;margin:0;}
+.cprice{font-size:12px;font-weight:600;color:var(--blue);margin-top:10px;padding-top:10px;border-top:1px solid var(--bd);}
+
+/* ── INSIGHT ── */
+.ins{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:20px;
+  margin:14px 0;display:flex;gap:14px;}
+.ins-i{font-size:26px;line-height:1;flex-shrink:0;}
+.ins-b{font-size:13.5px;line-height:1.7;color:var(--text);}
+.ins-b strong{display:block;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px;color:var(--text);}
+
+/* ── FOOTER ── */
+.footer-box{
+  background:linear-gradient(135deg,#111a2e,#1a2d48);
+  border-radius:24px;padding:clamp(28px,5vw,40px);margin:48px 0 0;text-align:center;
+  position:relative;overflow:hidden;
+}
+.footer-box::before{content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;
+  background:radial-gradient(circle,rgba(75,142,245,.12),transparent 65%);pointer-events:none;}
+.fh{font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,40px);font-weight:800;
+  color:#fff;line-height:1.1;letter-spacing:-1px;margin-bottom:14px;}
+.fp{color:rgba(255,255,255,.55);max-width:520px;margin:0 auto 28px;font-size:14px;font-weight:300;line-height:1.7;}
+.fstats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;}
+.fstat .n{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:#7ecfff;line-height:1;}
+.fstat .l{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+
+/* ── PREFACE ── */
+.preface{background:var(--card);border-radius:24px;padding:clamp(24px,5vw,44px);
+  margin:28px 0;border:1px solid var(--bd);position:relative;overflow:hidden;}
+.preface::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(75,142,245,.07),transparent 65%);pointer-events:none;}
+
+/* ── PILL ── */
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px;margin:2px;}
+.pb{background:rgba(59,125,216,.1);color:var(--blue);}
+.pt{background:rgba(45,155,138,.1);color:var(--teal);}
+
+/* ── MOBILE FIXES ── */
+@media(max-width:640px){
+  .assoc{flex-direction:column;gap:10px;}
+  .step{gap:10px;}
+  .ins{flex-direction:column;gap:8px;}
+  .bcard{flex-direction:column;}
+  .cover-h1{letter-spacing:-1.5px;}
+  .cstats{flex-wrap:wrap;}
+  .cs{min-width:calc(50% - 6px);}
+  .quiz{padding:16px;}
+}
+
+/* ── SCROLL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<!-- ═══════ COVER ═══════ -->
+<div class="cover">
+  <div class="cblob cb1"></div>
+  <div class="cblob cb2"></div>
+  <div class="ci">
+    <div class="eyebrow fade-up">Онлайн-курс · Product Management · 2026</div>
+    <h1 class="cover-h1 fade-up-2">Курс<br><em>Product</em><br>Management</h1>
+    <p class="cover-sub fade-up-3">Вся теория — живым языком. Примеры из Google, Airbnb, Яндекса, Тинькофф и Авито. С тестами и практическими кейсами.</p>
+    <div class="author-line fade-up-3">Автор: <strong>Колпачкова Елизавета</strong></div>
+    <div class="cstats fade-up-3">
+      <div class="cs"><div class="cs-n">11</div><div class="cs-l">глав</div></div>
+      <div class="cs"><div class="cs-n">11</div><div class="cs-l">тестов</div></div>
+      <div class="cs"><div class="cs-n">12</div><div class="cs-l">книг</div></div>
+      <div class="cs"><div class="cs-n">6</div><div class="cs-l">кейсов</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav-wrap"><div class="nav" id="nav">
+  <button class="nb on" onclick="go('s0',this)">Введение</button>
+  <button class="nb" onclick="go('s1',this)">1. Продукт</button>
+  <button class="nb" onclick="go('s2',this)">2. PM</button>
+  <button class="nb" onclick="go('s3',this)">3. Потребности <span class="lock-icon">🔒</span></button>
+  <button class="nb" onclick="go('s4',this)">4. Метрики</button>
+  <button class="nb" onclick="go('s5',this)">5. Исследования</button>
+  <button class="nb" onclick="go('s6',this)">6. PRD</button>
+  <button class="nb" onclick="go('s7',this)">7. Команда</button>
+  <button class="nb" onclick="go('s8',this)">8. Роллаут</button>
+  <button class="nb" onclick="go('s9',this)">9. Стратегия</button>
+  <button class="nb" onclick="go('s10',this)">10. Практика</button>
+  <button class="nb" onclick="go('s11',this)">11. Книги</button>
+</div></nav>
+
+<div class="page">
+
+<!-- ═══════ S0 — INTRO ═══════ -->
+<div class="sec reveal" id="s0">
+  <div class="sec-label">00 — Введение</div>
+  <h1 class="sec-h">Почему этот курс<br><em>стоит твоего времени</em></h1>
+
+  <div class="preface">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--bd);">
+      <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">👩‍💻</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);">Колпачкова Елизавета</div>
+        <div style="font-size:12px;color:var(--t3);margin-top:2px;">Автор курса · Product Manager · 2026</div>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--text);margin-bottom:16px;">Продакт-менеджмент — одна из самых высокооплачиваемых профессий в tech. Медиана в США: <strong>$130–165k/год</strong>. Спрос опережает предложение. Но ресурсы разрознены: академические курсы скучны, платные программы стоят тысячи долларов.</p>
+    <p style="font-size:15px;color:var(--text);margin-bottom:24px;">Этот курс собирает <strong>всё необходимое в одном месте</strong> — теорию, живые примеры российских и мировых компаний, практику и тесты для самопроверки.</p>
+    <div class="g g4">
+      <div class="card card-spot"><span class="lbl">База</span><div class="card-title">Вся теория</div><div class="card-body">Структурированно, без воды</div></div>
+      <div class="card card-spot"><span class="lbl">Практика</span><div class="card-title">Яндекс, Тинькофф, Авито</div><div class="card-body">Реальные российские кейсы</div></div>
+      <div class="card card-spot"><span class="lbl">Тесты</span><div class="card-title">После каждой главы</div><div class="card-body">Проверь себя сразу</div></div>
+      <div class="card card-spot"><span class="lbl">Кейсы</span><div class="card-title">6 практических задач</div><div class="card-body">Как в реальной работе</div></div>
+    </div>
+    <div style="margin-top:20px;padding:14px 18px;background:rgba(45,155,138,.08);border:1px solid rgba(45,155,138,.18);border-radius:var(--r2);font-size:13px;color:var(--text);">
+      🔒 <strong>Главы 3–11 доступны после оплаты.</strong> Стоимость: 299 ₽. Пиши в Telegram <a href="https://t.me/kolpachkovaelizaveta" target="_blank">@kolpachkovaelizaveta</a> — вышлю пароль для доступа.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ S1 — PRODUCT ═══════ -->
+<div class="div"></div>
+<div class="sec reveal" id="s1">
+  <div class="sec-label">01 — Фундамент</div>
+  <h1 class="sec-h">Что такое <em>продукт?</em></h1>
+  <p class="sec-desc">Звучит очевидно — но именно здесь большинство делают первую ошибку.</p>
+
+  <!-- Illustration -->
+  <div class="illo">
+    <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="800" height="200" fill="#f0f3f7"/>
+      <circle cx="180" cy="100" r="88" fill="rgba(59,125,216,.06)" stroke="rgba(59,125,216,.18)" stroke-width="1"/>
+      <circle cx="180" cy="100" r="66" fill="rgba(45,155,138,.07)" stroke="rgba(45,155,138,.22)" stroke-width="1"/>
+      <circle cx="180" cy="100" r="44" fill="rgba(59,125,216,.1)" stroke="rgba(59,125,216,.3)" stroke-width="1.5"/>
+      <circle cx="180" cy="100" r="24" fill="rgba(45,155,138,.15)" stroke="rgba(45,155,138,.4)" stroke-width="1.5"/>
+      <circle cx="180" cy="100" r="11" fill="#3b7dd8"/>
+      <text x="180" y="103" text-anchor="middle" font-size="8" font-weight="700" fill="white" font-family="DM Sans,sans-serif">Ядро</text>
+      <text x="180" y="128" text-anchor="middle" font-size="9" fill="#2d9b8a" font-weight="600" font-family="DM Sans,sans-serif">Базовый</text>
+      <text x="180" y="152" text-anchor="middle" font-size="9" fill="#3b7dd8" font-weight="600" font-family="DM Sans,sans-serif">Ожидаемый</text>
+      <text x="180" y="175" text-anchor="middle" font-size="9" fill="#5a6a82" font-weight="600" font-family="DM Sans,sans-serif">Расширенный · Потенциальный</text>
+      <!-- right side text -->
+      <rect x="320" y="20" width="430" height="160" rx="12" fill="rgba(255,255,255,.7)"/>
+      <text x="340" y="52" font-size="13" font-weight="700" fill="#1a2030" font-family="DM Sans,sans-serif">5 уровней продукта (Котлер)</text>
+      <text x="340" y="75" font-size="11" fill="#4a5568" font-family="DM Sans,sans-serif">🎯 Ядро — зачем покупают?</text>
+      <text x="340" y="95" font-size="11" fill="#4a5568" font-family="DM Sans,sans-serif">📦 Базовый — минимум для продажи</text>
+      <text x="340" y="115" font-size="11" fill="#4a5568" font-family="DM Sans,sans-serif">✅ Ожидаемый — само собой разумеется</text>
+      <text x="340" y="135" font-size="11" fill="#4a5568" font-family="DM Sans,sans-serif">⭐ Расширенный — конкурентная битва</text>
+      <text x="340" y="155" font-size="11" fill="#4a5568" font-family="DM Sans,sans-serif">🚀 Потенциальный — будущее продукта</text>
+    </svg>
+  </div>
+
+  <div class="g g2">
+    <div class="card card-blue" style="padding:26px;">
+      <span class="lbl" style="color:rgba(255,255,255,.5);">Определение 1</span>
+      <div class="card-title" style="font-size:20px;">Набор атрибутов с полезностью</div>
+      <p style="font-size:13px;margin-top:8px;">Традиционное маркетинговое. Фокус на характеристиках вещи: состав, форм-фактор, свойства.</p>
+    </div>
+    <div class="card card-teal" style="padding:26px;">
+      <span class="lbl" style="color:rgba(255,255,255,.5);">Определение 2 — важнее</span>
+      <div class="card-title" style="font-size:20px;">Объект, удовлетворяющий потребность</div>
+      <p style="font-size:13px;margin-top:8px;">Клиентоцентричный взгляд. Продукт ценен не сам по себе — он ценен потому что решает проблему.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-l">Пример — дрель Bosch</div>
+    <p>Покупая дрель, человек не покупает вращающийся инструмент с мотором. Он покупает <strong>отверстие в стене</strong>. А ещё точнее — повешенную картину, уютный дом, гордость от сделанного своими руками.</p>
+  </div>
+  <div class="ex-ru">
+    <div class="ex-l">🇷🇺 СберМаркет</div>
+    <p>Когда Сбер запускал доставку продуктов, команда могла сфокусироваться на «логистике». Вместо этого поняли: люди покупают не «доставку», а <em>время с семьёй вместо стояния в очереди «Перекрёстка»</em>. Именно поэтому слоган про свободное время, а не про скорость.</p>
+  </div>
+
+  <h2>Пять уровней продукта</h2>
+  <div class="acc">
+    <div class="ai open">
+      <div class="ah" onclick="tog(this)"><span>🎯 Ядро — за чем люди приходят на самом деле</span><span class="aa">▾</span></div>
+      <div class="ab">
+        <p>Фундаментальная выгода — ответ на вопрос «зачем вообще это покупают?» Это не характеристика товара, а <em>цель покупателя</em>.</p>
+        <div class="ex"><div class="ex-l">Реальные примеры</div>
+        <p><strong>Nike:</strong> ядро — не кроссовки, а принадлежность к культуре победителей. «Just Do It» — про внутреннее состояние.<br><strong>Airbnb:</strong> ядро — не комната, а ощущение «дома вдали от дома». Отсюда слоган «Belong Anywhere».<br><strong>Starbucks:</strong> ядро — «третье место» между домом и работой.</p></div>
+      </div>
+    </div>
+    <div class="ai">
+      <div class="ah" onclick="tog(this)"><span>📦 Базовый — билет в игру</span><span class="aa">▾</span></div>
+      <div class="ab"><p>Минимально необходимые характеристики без которых продукт нельзя продать. Для смартфона: экран, батарея, звонки. Для банка: счёт, карта, переводы. Все конкуренты имеют то же самое — это не преимущество.</p></div>
+    </div>
+    <div class="ai">
+      <div class="ah" onclick="tog(this)"><span>✅ Ожидаемый — само собой разумеется</span><span class="aa">▾</span></div>
+      <div class="ab">
+        <p>То что клиент воспринимает как само собой разумеющееся. Никто не хвалит отель за чистое бельё — но грязные простыни спровоцируют шторм негативных отзывов.</p>
+        <div class="ex-ru"><div class="ex-l">🇷🇺 Тинькофф 2015 → 2025</div><p>Пуш-уведомления о транзакциях в 2015-м были «wow». Сейчас есть у каждого банка включая «Банк твоей бабушки в райцентре». Расширенный уровень стал ожидаемым — и Тинькофф уже давно ушёл дальше.</p></div>
+      </div>
+    </div>
+    <div class="ai">
+      <div class="ah" onclick="tog(this)"><span>⭐ Расширенный — здесь идёт настоящая конкуренция</span><span class="aa">▾</span></div>
+      <div class="ab">
+        <p>Всё что превышает ожидания. Именно здесь компании борются за лояльность.</p>
+        <div class="ex-ru"><div class="ex-l">🇷🇺 ВКонтакте 2021</div><p>Автоматическая расшифровка аудиосообщений в текст. Конкуренты завидовали. Telegram добавил через год. Вот расширенный уровень — пока его не скопировали.</p></div>
+      </div>
+    </div>
+    <div class="ai">
+      <div class="ah" onclick="tog(this)"><span>🚀 Потенциальный — работа PM на 5 лет вперёд</span><span class="aa">▾</span></div>
+      <div class="ab">
+        <div class="ex"><div class="ex-l">История трансформации — iPhone</div><p>2007: телефон + iPod + интернет. 2008: App Store — платформа для 2 млн приложений. 2014: Apple Pay — кошелёк. 2019: Apple Card — банк. 2023: Vision Pro — компьютер будущего. Каждый шаг — реализация потенциального уровня предыдущего этапа.</p></div>
+        <div class="ex-ru"><div class="ex-l">🇷🇺 Яндекс.Такси → Яндекс Go</div><p>В 2011-м — агрегатор такси. Потенциальный уровень: <em>логистическая платформа последней мили</em>. Результат: Яндекс Еда, Лавка, каршеринг, самокаты. Uber пришёл в Россию, не смог конкурировать и продал бизнес Яндексу. Правильная стратегия продукта буквально поглотила конкурента.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Товар vs Услуга</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Критерий</th><th>Товар</th><th>Услуга</th></tr></thead>
+    <tbody>
+      <tr><td>Осязаемость</td><td>Можно потрогать, упаковать</td><td>Неосязаема до получения</td></tr>
+      <tr><td>Производство</td><td>Заранее, потребляется позже</td><td>Одновременно с потреблением</td></tr>
+      <tr><td>Однородность</td><td>Идентичные копии</td><td>Каждый раз чуть разная</td></tr>
+      <tr><td>Хранение</td><td>Можно хранить</td><td>Нельзя — авиаместо не занял, пропало</td></tr>
+      <tr><td>Возврат</td><td>Обычно можно</td><td>Нельзя — впечатление получено</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- QUIZ 1 -->
+  <div class="quiz reveal" id="quiz1">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 1 — Продукт</span></div>
+    <div class="qblock" id="q1_1">
+      <div class="qtext">1. Человек покупает дрель. Какой из ответов лучше всего описывает «ядро» этого продукта?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q1_1',false,'Это базовый уровень — характеристики вещи, не суть ценности.')"><div class="qcircle"></div>Вращающийся инструмент с мотором</button>
+        <button class="qopt" onclick="ans(this,'q1_1',true,'Верно! Ядро — это конечная цель покупателя. Человек покупает не дрель, а отверстие (и всё что за ним: повешенную картину, уют, гордость).')"><div class="qcircle"></div>Отверстие в стене / возможность что-то повесить</button>
+        <button class="qopt" onclick="ans(this,'q1_1',false,'Это ожидаемый уровень — стандарт качества, но не ядро ценности.')"><div class="qcircle"></div>Высокое качество сборки и надёжность</button>
+      </div>
+      <div class="qfb" id="q1_1_fb"></div>
+    </div>
+    <div class="qblock" id="q1_2">
+      <div class="qtext">2. На каком уровне продукта сегодня происходит основная конкурентная борьба между компаниями?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q1_2',false,'Базовый уровень — это «билет в игру». Все конкуренты уже его имеют.')"><div class="qcircle"></div>Базовый (Generic Product)</button>
+        <button class="qopt" onclick="ans(this,'q1_2',false,'Ожидаемый уровень — это то, что клиент считает само собой разумеющимся. Не выделишься.')"><div class="qcircle"></div>Ожидаемый (Expected Product)</button>
+        <button class="qopt" onclick="ans(this,'q1_2',true,'Правильно! Именно расширенный уровень — бесплатная доставка, круглосуточная поддержка, уникальные фичи — отличает победителей от середнячков.')"><div class="qcircle"></div>Расширенный (Augmented Product)</button>
+      </div>
+      <div class="qfb" id="q1_2_fb"></div>
+    </div>
+    <div class="qblock" id="q1_3">
+      <div class="qtext">3. Яндекс.Такси расширился до Яндекс Go с едой, лавкой и самокатами. Это реализация какого уровня?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q1_3',false,'Базовый — это минимум для старта. Расширение бизнеса — совсем другой уровень.')"><div class="qcircle"></div>Базового уровня</button>
+        <button class="qopt" onclick="ans(this,'q1_3',false,'Ожидаемый — это стандарт индустрии, не трансформация бизнес-модели.')"><div class="qcircle"></div>Ожидаемого уровня</button>
+        <button class="qopt" onclick="ans(this,'q1_3',true,'Отлично! Потенциальный уровень — это всё, чем продукт может стать в будущем. Яндекс увидел потенциал платформы там где другие видели просто приложение для такси.')"><div class="qcircle"></div>Потенциального уровня</button>
+      </div>
+      <div class="qfb" id="q1_3_fb"></div>
+    </div>
+    <div class="qscore" id="quiz1_score"></div>
+  </div>
+</div>
+
+<!-- ═══════ S2 — PM ROLE ═══════ -->
+<div class="div"></div>
+<div class="sec reveal" id="s2">
+  <div class="sec-label">02 — Роль</div>
+  <h1 class="sec-h">Кто такой <em>Product Manager?</em></h1>
+  <p class="sec-desc">Самая сложная часть — объяснить эту роль маме. Попробуем без слова «синергия».</p>
+
+  <div class="assoc">
+    <div class="assoc-icon">🎼</div>
+    <div class="assoc-body">
+      <strong>PM = дирижёр оркестра</strong>
+      Дирижёр не играет ни на одном инструменте. Но именно он обеспечивает чтобы 80 музыкантов звучали как единое целое. PM объединяет дизайн, разработку и маркетинг — без права приказывать.<br><br>
+      Дизайнер хочет красиво. Разработчик хочет правильно. Маркетинг хочет вчера. Бизнес хочет дёшево. PM хочет <em>нужно</em>. Найти это «нужно» и объяснить всем четверым — вот и вся работа. Звучит просто. На практике — требует нервов из стали и чайника чая в день.
+    </div>
+  </div>
+
+  <div class="g g3">
+    <div class="card card-dark" style="padding:24px;">
+      <span class="lbl" style="color:rgba(255,255,255,.4);">3 зоны</span>
+      <div class="card-title" style="color:#fff;font-size:19px;line-height:1.3;">Бизнес<br>Технологии<br>UX / Дизайн</div>
+      <p style="margin-top:10px;">PM работает на пересечении всех трёх. Смещение в одну сторону — продукт перекашивается.</p>
+    </div>
+    <div class="card card-spot" style="padding:24px;">
+      <span class="lbl">4 главных вопроса</span>
+      <div style="display:grid;gap:7px;margin-top:8px;">
+        <div style="font-size:13px;padding:8px 12px;background:var(--card);border-radius:8px;color:var(--text);"><strong style="color:var(--blue);">Desirable</strong> — хотят ли пользователи?</div>
+        <div style="font-size:13px;padding:8px 12px;background:var(--card);border-radius:8px;color:var(--text);"><strong style="color:var(--teal);">Viable</strong> — работает ли для бизнеса?</div>
+        <div style="font-size:13px;padding:8px 12px;background:var(--card);border-radius:8px;color:var(--text);"><strong style="color:var(--blue);">Feasible</strong> — можем ли построить?</div>
+        <div style="font-size:13px;padding:8px 12px;background:var(--card);border-radius:8px;color:var(--text);"><strong style="color:var(--teal);">Sustainable</strong> — долгосрочная ценность?</div>
+      </div>
+    </div>
+    <div class="card" style="padding:24px;">
+      <span class="lbl">Инструменты</span>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">
+        <span class="pill pb">Roadmap</span><span class="pill pt">User Persona</span><span class="pill pb">MVP</span><span class="pill pt">PRD</span><span class="pill pb">A/B тест</span><span class="pill pt">KPI/OKR</span><span class="pill pb">RICE</span><span class="pill pt">MoSCoW</span><span class="pill pb">Agile/Scrum</span><span class="pill pt">JTBD</span><span class="pill pb">GTM</span><span class="pill pt">CJM</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-ru">
+    <div class="ex-l">🇷🇺 Яндекс — как Uber проиграл PM-стратегии</div>
+    <p>Uber пришёл в Россию в 2014-м с лучшим продуктом и кошельком. Яндекс.Такси видел своё преимущество не в приложении, а в данных: карты, пробки, ИИ. К 2018-му Uber продал российский бизнес Яндексу. Правильное понимание своего конкурентного преимущества — это работа PM уровня стратегии.</p>
+  </div>
+
+  <!-- QUIZ 2 -->
+  <div class="quiz reveal" id="quiz2">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 2 — Роль PM</span></div>
+    <div class="qblock" id="q2_1">
+      <div class="qtext">1. Разработчик отказывается делать фичу которую просит PM. Что должен сделать PM?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q2_1',false,'У PM нет прямой власти. Приказ без объяснений — верный путь к саботажу.')"><div class="qcircle"></div>Потребовать выполнения задачи, ссылаясь на должность</button>
+        <button class="qopt" onclick="ans(this,'q2_1',true,'Верно! PM управляет через влияние. Нужно объяснить почему фича важна — для пользователя, для бизнеса, для метрик. Если разработчик понимает контекст — он становится союзником.')"><div class="qcircle"></div>Объяснить «почему» через данные, метрики и пользовательскую ценность</button>
+        <button class="qopt" onclick="ans(this,'q2_1',false,'Эскалация без попытки договориться — признак слабого PM. Руководство не должно решать операционные разногласия.')"><div class="qcircle"></div>Немедленно эскалировать руководству</button>
+      </div>
+      <div class="qfb" id="q2_1_fb"></div>
+    </div>
+    <div class="qblock" id="q2_2">
+      <div class="qtext">2. Какой вопрос PM должен задавать в первую очередь при оценке новой фичи?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q2_2',false,'Сложность реализации важна, но это не первый вопрос. Сначала нужно понять зачем.')"><div class="qcircle"></div>Насколько сложно это реализовать технически?</button>
+        <button class="qopt" onclick="ans(this,'q2_2',false,'Красота важна, но дизайн следует за пониманием ценности, а не предшествует ему.')"><div class="qcircle"></div>Как это должно выглядеть визуально?</button>
+        <button class="qopt" onclick="ans(this,'q2_2',true,'Правильно! Первый вопрос всегда о ценности и потребности. Какую проблему решает фича? Хотят ли её пользователи? Только потом — реализация.')"><div class="qcircle"></div>Какую проблему пользователя это решает и есть ли данные подтверждающие эту потребность?</button>
+      </div>
+      <div class="qfb" id="q2_2_fb"></div>
+    </div>
+    <div class="qscore" id="quiz2_score"></div>
+  </div>
+</div>
+
+<!-- ═══════ PAYWALL ═══════ -->
+<div class="div"></div>
+<div id="paywall_section">
+  <!-- Blurred preview of ch3 -->
+  <div class="pw-blur">
+    <div class="sec" style="padding-top:40px;">
+      <div class="sec-label">03 — Клиент</div>
+      <h1 class="sec-h" style="-webkit-text-fill-color:var(--text);">Потребности клиентов и JTBD</h1>
+      <p class="sec-desc">Самая важная суперсила PM — понимать настоящую причину покупки, а не ту, которую называет клиент...</p>
+      <p>Jobs To Be Done — фреймворк Clayton Christensen из Harvard. Клиенты не покупают продукты — они нанимают их на работу. Человек покупает молочный коктейль не чтобы утолить голод, а чтобы скрасить скучную дорогу до офиса...</p>
+    </div>
+  </div>
+  <!-- Paywall overlay -->
+  <div class="pw-overlay" id="pw_overlay">
+    <div class="pw-box">
+      <div class="pw-icon">🔐</div>
+      <div class="pw-title">Главы 3–11 закрыты</div>
+      <div class="pw-sub">Полный курс включает 9 закрытых глав с теорией, кейсами из Яндекса, Тинькофф и Авито, тестами и практическими заданиями.</div>
+      <div class="pw-price">299 ₽</div>
+      <div class="pw-note">единоразово · навсегда</div>
+      <div class="pw-features">
+        <div class="pw-feat">Главы 3–11: потребности, метрики, исследования, PRD, стратегия</div>
+        <div class="pw-feat">11 тестов для самопроверки</div>
+        <div class="pw-feat">6 практических кейсов</div>
+        <div class="pw-feat">12 книг с аннотациями и 8 топ-курсов</div>
+      </div>
+      <a class="btn-tg" href="https://t.me/kolpachkovaelizaveta" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.7 8c-.12.56-.46.7-.93.43l-2.57-1.9-1.24 1.2c-.14.14-.26.26-.53.26l.19-2.66 4.82-4.35c.21-.19-.05-.29-.32-.1l-5.96 3.75-2.56-.8c-.56-.17-.57-.56.12-.83l9.97-3.84c.46-.17.87.11.71.84z" fill="white"/></svg>
+        Написать @kolpachkovaelizaveta
+      </a>
+      <div class="pw-div">или введи пароль если уже оплатил</div>
+      <div class="pw-row">
+        <input class="pw-input" id="pw_input" type="password" placeholder="Пароль для доступа" onkeydown="if(event.key==='Enter')unlock()">
+        <button class="btn-unlock" onclick="unlock()">Открыть</button>
+      </div>
+      <div class="pw-err" id="pw_err">Неверный пароль. Попробуй ещё раз 🔒</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LOCKED CONTENT (hidden until unlock) ═══════ -->
+<div id="locked_content" style="display:none;">
+
+<!-- S3 -->
+<div class="div"></div>
+<div class="sec reveal" id="s3">
+  <div class="sec-label">03 — Клиент</div>
+  <h1 class="sec-h">Потребности клиентов<br>и <em>JTBD</em></h1>
+  <p class="sec-desc">Самая важная суперсила PM — понимать настоящую причину покупки.</p>
+
+  <div class="assoc">
+    <div class="assoc-icon">🕵️</div>
+    <div class="assoc-body">
+      <strong>PM как детектив Коломбо</strong>
+      Коломбо не верил первому ответу. Он говорил «Ещё один маленький вопрос...» и находил настоящую причину. Клиент говорит «хочу новую кнопку» — это не потребность, это его версия решения. Настоящая потребность: «я трачу 30 минут в день на эту операцию». Задача PM — докопаться до настоящего.
+    </div>
+  </div>
+
+  <div class="g g3">
+    <div class="card card-blue" style="padding:24px;"><span class="lbl" style="color:rgba(255,255,255,.5);">Тип 1</span><div class="card-title" style="font-size:18px;">Функциональные</div><p style="font-size:13px;margin-top:8px;">Конкретная задача. «Хочу перевести деньги за 10 секунд».</p><div style="margin-top:10px;padding:8px 10px;background:rgba(255,255,255,.15);border-radius:8px;font-size:11px;">Пример: Uber решает функциональную потребность «доехать из А в Б без наличных»</div></div>
+    <div class="card card-teal" style="padding:24px;"><span class="lbl" style="color:rgba(255,255,255,.5);">Тип 2</span><div class="card-title" style="font-size:18px;">Социальные</div><p style="font-size:13px;margin-top:8px;">Как выгляжу в глазах других. «Хочу казаться успешным».</p><div style="margin-top:10px;padding:8px 10px;background:rgba(255,255,255,.15);border-radius:8px;font-size:11px;">Пример: 40% покупок Lululemon — сигнал «я веду активный образ жизни»</div></div>
+    <div class="card card-dark" style="padding:24px;"><span class="lbl" style="color:rgba(255,255,255,.4);">Тип 3</span><div class="card-title" style="font-size:18px;color:#fff;">Эмоциональные</div><p style="font-size:13px;margin-top:8px;">Как хочу себя ощущать. «Хочу чувствовать контроль».</p><div style="margin-top:10px;padding:8px 10px;background:rgba(255,255,255,.08);border-radius:8px;font-size:11px;color:rgba(255,255,255,.7);">Пример: 80% ценности страховки — покупка душевного спокойствия</div></div>
+  </div>
+
+  <h2>Jobs To Be Done</h2>
+  <div class="ex">
+    <div class="ex-l">Кейс Christensen — McDonald's Milkshake</div>
+    <p>McDonald's хотел продавать больше коктейлей. Спросили клиентов — ответы банальные. Christensen наблюдал: 40% коктейлей покупают утром в дорогу на работу. Не чтобы утолить голод, а чтобы <strong>скрасить скучную поездку</strong>. Конкурент коктейля — не Burger King, а аудиокнига. Решение: сделать гуще и добавить кусочки фрукта — чтобы дольше тянуть через трубочку.</p>
+  </div>
+  <div class="ex-ru">
+    <div class="ex-l">🇷🇺 Ozon и «работа» упаковки</div>
+    <p>JTBD-вопрос: «Какую работу нанимает покупатель доставку выполнять?» Ответ: не «получить товар», а <em>«подарить вещь человеку, которому важно первое впечатление»</em>. Именно поэтому появился Ozon Fresh Box — красивая подарочная упаковка прямо в корзине. Средний чек к праздникам вырос.</p>
+  </div>
+
+  <h2>9 правил проведения интервью</h2>
+  <div class="acc">
+    <div class="ai open"><div class="ah" onclick="tog(this)"><span>1. Не верь гипотетическим ответам</span><span class="aa">▾</span></div><div class="ab"><p>«Я бы точно платил за это!» — не значит что заплатит. Спрашивай о прошлом поведении: «Расскажи последний раз когда ты столкнулся с этой проблемой». Прошлое не лжёт.</p></div></div>
+    <div class="ai"><div class="ah" onclick="tog(this)"><span>2. Техника «5 почему» — копай до корня</span><span class="aa">▾</span></div><div class="ab"><p>«Это неудобно» → Почему? → «Много кликов» → Почему плохо? → «Теряю контекст» → Почему важен контекст? → «Работаю в нескольких задачах параллельно». Настоящая боль: multi-tasking без потери фокуса.</p></div></div>
+    <div class="ai"><div class="ah" onclick="tog(this)"><span>3. Не подводи к ответу</span><span class="aa">▾</span></div><div class="ab"><p>«Вам нравится наша новая зелёная кнопка?» — ужасно. «Что вы замечаете на этой странице?» — правильно. Leading questions дают иллюзию подтверждения.</p></div></div>
+    <div class="ai"><div class="ah" onclick="tog(this)"><span>4. Не давай изобретать решения</span><span class="aa">▾</span></div><div class="ab"><p>«Сделайте красную кнопку слева» — пользователи не дизайнеры. Верни к боли: «Что будет если так сделать? Какую проблему это решает?» Форд: «Если бы я спрашивал людей — они бы попросили более быстрых лошадей».</p></div></div>
+    <div class="ai"><div class="ah" onclick="tog(this)"><span>5. Люди врут — и это не их вина</span><span class="aa">▾</span></div><div class="ab"><p>Они говорят об идеальном поведении. «Я всегда читаю privacy policy». Именно поэтому наблюдение + интервью лучше чем только интервью.</p></div></div>
+  </div>
+
+  <div class="ex-ru">
+    <div class="ex-l">🇷🇺 HeadHunter и страх отказа</div>
+    <p>hh.ru: соискатели смотрели вакансии и уходили не откликаясь. Аналитики думали «нужно больше вакансий». Провели интервью — реальный ответ: соискатели <em>стеснялись откликаться</em>, боялись показаться неподходящими. Добавили «подписаться на вакансию» как промежуточный шаг. Конверсия выросла. Задачу нашли не через данные — через честный разговор.</p>
+  </div>
+
+  <!-- QUIZ 3 -->
+  <div class="quiz reveal" id="quiz3">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 3 — Потребности и JTBD</span></div>
+    <div class="qblock" id="q3_1">
+      <div class="qtext">1. Пользователь говорит PM: «Добавьте кнопку экспорта в Excel». Что должен сделать PM в первую очередь?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q3_1',false,'Сразу добавлять в бэклог без понимания причины — типичная Feature Factory. PM не понимает зачем это нужно.')"><div class="qcircle"></div>Добавить задачу в бэклог и отдать в разработку</button>
+        <button class="qopt" onclick="ans(this,'q3_1',true,'Верно! Нужно понять настоящую потребность. Может быть: нужно передать данные коллеге, сделать отчёт для руководства, или вообще нужна интеграция с другой системой — не Excel.')"><div class="qcircle"></div>Спросить «Зачем тебе экспорт? Что ты делаешь с этими данными?»</button>
+        <button class="qopt" onclick="ans(this,'q3_1',false,'Отказ без исследования — тоже ошибка. Возможно за этой просьбой скрыта реальная и важная потребность.')"><div class="qcircle"></div>Отказать — это нестратегическая фича</button>
+      </div>
+      <div class="qfb" id="q3_1_fb"></div>
+    </div>
+    <div class="qblock" id="q3_2">
+      <div class="qtext">2. Christensen обнаружил что «работа» молочного коктейля — скрасить дорогу до работы. Значит конкурент коктейля — это:</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q3_2',false,'По продукту — да. По «работе» — нет. Если задача скрасить дорогу, конкурент — всё что даёт развлечение в пути.')"><div class="qcircle"></div>Молочный коктейль из Burger King</button>
+        <button class="qopt" onclick="ans(this,'q3_2',false,'Бутерброд решает другую работу — утолить голод, а не скрасить монотонную поездку.')"><div class="qcircle"></div>Бутерброд с собой</button>
+        <button class="qopt" onclick="ans(this,'q3_2',true,'Точно! JTBD меняет восприятие конкурентов. Если работа коктейля — развлечение в дороге, то подкаст, аудиокнига или радио — прямые конкуренты.')"><div class="qcircle"></div>Подкаст или аудиокнига на дорогу</button>
+      </div>
+      <div class="qfb" id="q3_2_fb"></div>
+    </div>
+    <div class="qscore" id="quiz3_score"></div>
+  </div>
+</div>
+
+<!-- S4 — METRICS -->
+<div class="div"></div>
+<div class="sec reveal" id="s4">
+  <div class="sec-label">04 — Измерения</div>
+  <h1 class="sec-h">Метрики, KPI<br>и <em>юнит-экономика</em></h1>
+  <p class="sec-desc">«Что не измеряется — не управляется». Но ещё хуже — измерять не то.</p>
+
+  <div class="assoc">
+    <div class="assoc-icon">✈️</div>
+    <div class="assoc-body">
+      <strong>PM без метрик = пилот без приборов</strong>
+      Опытный пилот может несколько минут лететь «по ощущениям». Но без альтиметра, компаса и спидометра — катастрофа. Задача PM — выбрать <em>правильные</em> приборы. В Boeing 737 MAX приборная панель врала пилотам — и это убило людей. Неправильная метрика опаснее её отсутствия.
+    </div>
+  </div>
+
+  <h2>Пиратская воронка AARRR 🏴‍☠️</h2>
+  <div class="funnel">
+    <div class="fs" style="width:100%;background:linear-gradient(90deg,#1a4a8a,#3b7dd8);">🎣 Acquisition — как нас находят?</div>
+    <div style="font-size:11px;color:var(--t3);padding:2px;">▼</div>
+    <div class="fs" style="width:88%;background:linear-gradient(90deg,#1a6b60,#2d9b8a);">⚡ Activation — получили «Aha-момент»?</div>
+    <div style="font-size:11px;color:var(--t3);padding:2px;">▼</div>
+    <div class="fs" style="width:76%;background:linear-gradient(90deg,#2a5090,#4b8ef5);">🔄 Retention — возвращаются?</div>
+    <div style="font-size:11px;color:var(--t3);padding:2px;">▼</div>
+    <div class="fs" style="width:64%;background:linear-gradient(90deg,#1a5a4a,#2d9b8a);">📣 Referral — рекомендуют другим?</div>
+    <div style="font-size:11px;color:var(--t3);padding:2px;">▼</div>
+    <div class="fs" style="width:52%;background:linear-gradient(90deg,#1a3a6a,#2a5cb5);">💸 Revenue — платят деньги?</div>
+  </div>
+
+  <div class="ex-ru">
+    <div class="ex-l">🇷🇺 Авито — узкое горлышко</div>
+    <p>Большинство пользователей просматривают объявления, но не пишут продавцу. Retention у тех кто хотя бы раз написал — в 3× выше. «Aha-момент»: первый отправленный вопрос. Вся работа по снижению барьеров — упрощение чата, яркая кнопка, подсказки — направлена на этот момент.</p>
+    <p style="margin-top:6px;font-size:12px;color:var(--t3);">Если ты никогда не анализировал собственную воронку — ты не PM, ты человек с красивой должностью. Не обижайся, просто посмотри данные. 😊</p>
+  </div>
+
+  <h2>Unit-экономика</h2>
+  <div class="formula">LTV / CAC > 3 — золотое правило<span class="fn">CAC = затраты на маркетинг и продажи / привлечённые клиенты</span></div>
+  <div class="formula">Predictive LTV = (T × AOV × AGM × ALT) / N<span class="fn">T=транзакций/период · AOV=средний чек · AGM=средняя маржа · ALT=время жизни клиента</span></div>
+
+  <div class="g g2">
+    <div class="ex"><div class="ex-l">WeWork — провал unit-экономики</div><p>CAC $7 000, LTV $4 000. LTV/CAC = 0.57. Каждый новый клиент приносил убыток. Оценка рухнула с $47 млрд до $9 млрд. Причина: масштабировали убыток вместо прибыли.</p></div>
+    <div class="ex-ru"><div class="ex-l">🇷🇺 Тинькофф — сошлась</div><p>Банк без отделений: CAC в 10× ниже Сбера, LTV сопоставимый. Именно поэтому банк без офисов оказался прибыльнее банков с тысячами точек.</p><p style="margin-top:5px;font-size:12px;color:var(--t3);">Если бизнес-план начинается с «сначала аудитория, потом монетизация» — сначала посчитай юнит-экономику. У Twitter этого плана не было 15 лет. Маска это не остановило. Но у тебя, вероятно, Маска нет. 😄</p></div>
+  </div>
+
+  <!-- QUIZ 4 -->
+  <div class="quiz reveal" id="quiz4">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 4 — Метрики</span></div>
+    <div class="qblock" id="q4_1">
+      <div class="qtext">1. LTV клиента = 6 000 ₽, CAC = 3 000 ₽. Как оценить эту unit-экономику?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q4_1',false,'Это не катастрофа, но LTV/CAC = 2.0 — ниже золотого стандарта 3:1. Бизнес зарабатывает, но мало. Нужно либо снизить CAC, либо поднять LTV.')"><div class="qcircle"></div>Отлично — бизнес прибыльный</button>
+        <button class="qopt" onclick="ans(this,'q4_1',true,'Верно! LTV/CAC = 2.0 — приемлемо, но ниже золотого стандарта 3:1. Надо работать над снижением CAC или увеличением LTV. Масштабировать рано.')"><div class="qcircle"></div>Приемлемо, но ниже нормы — нужно улучшать</button>
+        <button class="qopt" onclick="ans(this,'q4_1',false,'Нет, LTV > CAC — бизнес зарабатывает на каждом клиенте. Проблема только в марже.')"><div class="qcircle"></div>Катастрофа — бизнес убыточен</button>
+      </div>
+      <div class="qfb" id="q4_1_fb"></div>
+    </div>
+    <div class="qblock" id="q4_2">
+      <div class="qtext">2. Spotify использует «время прослушивания» как North Star Metric. Почему именно эта метрика?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q4_2',false,'Выручка — важная метрика, но она не отражает ценность продукта. Можно поднять цену и получить больше выручки, но потерять пользователей.')"><div class="qcircle"></div>Потому что она напрямую влияет на выручку</button>
+        <button class="qopt" onclick="ans(this,'q4_2',true,'Правильно! North Star Metric должна отражать ценность для пользователя И рост бизнеса. Если пользователь слушает больше — он находит любимую музыку, счастлив, остаётся в подписке.')"><div class="qcircle"></div>Она отражает реальную ценность: пользователь слушает больше = он находит нужную музыку = доволен = платит</button>
+        <button class="qopt" onclick="ans(this,'q4_2',false,'DAU не отражает качество взаимодействия. Можно зайти на 10 секунд — это DAU, но не ценность.')"><div class="qcircle"></div>Потому что её проще измерить чем DAU</button>
+      </div>
+      <div class="qfb" id="q4_2_fb"></div>
+    </div>
+    <div class="qscore" id="quiz4_score"></div>
+  </div>
+</div>
+
+<!-- S5 — RESEARCH -->
+<div class="div"></div>
+<div class="sec reveal" id="s5">
+  <div class="sec-label">05 — Исследования</div>
+  <h1 class="sec-h">Качественные и<br>количественные <em>исследования</em></h1>
+
+  <div class="g g2">
+    <div class="card card-blue" style="padding:24px;"><span class="lbl" style="color:rgba(255,255,255,.5);">Качественные</span><div class="card-title">Отвечают «Почему?»</div><p style="font-size:13px;margin-top:8px;">Интервью, usability тесты, дневники. Дают понимание мотивов.</p></div>
+    <div class="card card-teal" style="padding:24px;"><span class="lbl" style="color:rgba(255,255,255,.5);">Количественные</span><div class="card-title">Отвечают «Сколько?»</div><p style="font-size:13px;margin-top:8px;">Аналитика, опросы, A/B тесты. Дают масштаб и статистику.</p></div>
+  </div>
+
+  <div class="assoc">
+    <div class="assoc-icon">⚠️</div>
+    <div class="assoc-body">
+      <strong>Корреляция ≠ Причинность</strong>
+      Продажи мороженого и число утоплений растут одновременно летом. Мороженое убивает? Нет — оба зависят от жары. Всегда спрашивай: «А нет ли скрытой третьей переменной?»<br><br>
+      🇷🇺 Антипример: стартап обнаружил корреляцию — «пользователи смотрящие туториалы дольше остаются». Сделали туториалы обязательными. Retention упал. Причина: туториалы смотрели самые мотивированные пользователи — они бы остались и без них. Принудительный туториал отпугнул остальных.
+    </div>
+  </div>
+
+  <div class="ex-ru">
+    <div class="ex-l">🇷🇺 Как Airbnb спасло интервью — и российский аналог</div>
+    <p><strong>Airbnb 2009:</strong> Брайан Чески лично поехал к хостам в Нью-Йорк. Нашёл: фотографии квартир были некачественными. Наняли фотографов — выручка удвоилась за неделю.</p>
+    <p style="margin-top:8px;"><strong>HeadHunter:</strong> соискатели не откликались на вакансии из-за страха отказа. Нашли через интервью. Добавили «подписаться» как промежуточный шаг — конверсия выросла. Задачу нашли не через аналитику, а через разговор.</p>
+  </div>
+
+  <!-- QUIZ 5 -->
+  <div class="quiz reveal" id="quiz5">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 5 — Исследования</span></div>
+    <div class="qblock" id="q5_1">
+      <div class="qtext">1. Ты замечаешь в аналитике что retention резко падает на 3-й день. Какой следующий шаг?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q5_1',false,'Это преждевременное решение без понимания причины. Может проблема совсем не в онбординге.')"><div class="qcircle"></div>Сразу переделать онбординг</button>
+        <button class="qopt" onclick="ans(this,'q5_1',true,'Верно! Количественные данные говорят ЧТО происходит, но не ПОЧЕМУ. Интервью с ушедшими пользователями даст реальные причины.')"><div class="qcircle"></div>Провести интервью с пользователями которые ушли на 3-й день</button>
+        <button class="qopt" onclick="ans(this,'q5_1',false,'A/B тест проверяет конкретную гипотезу. Если нет понимания почему уходят — что тестировать? Сначала нужно понять причину.')"><div class="qcircle"></div>Запустить A/B тест с новым интерфейсом</button>
+      </div>
+      <div class="qfb" id="q5_1_fb"></div>
+    </div>
+    <div class="qscore" id="quiz5_score"></div>
+  </div>
+</div>
+
+<!-- S6 — PRD -->
+<div class="div"></div>
+<div class="sec reveal" id="s6">
+  <div class="sec-label">06 — Документация</div>
+  <h1 class="sec-h">Гипотезы, PRD<br>и <em>разработка продукта</em></h1>
+
+  <div class="assoc">
+    <div class="assoc-icon">📐</div>
+    <div class="assoc-body">
+      <strong>PRD = архитектурный чертёж</strong>
+      Без чертежа архитектор видит стеклянный небоскрёб, а прораб строит кирпичный гараж.<br><br>
+      🇷🇺 Типичный диалог без PRD:<br>
+      PM: «Нужна кнопка добавить в корзину»<br>
+      Разработчик через 3 недели: «Готово!»<br>
+      PM: «Но это не та корзина... И кнопка не там... И цвет другой...»<br>
+      Разработчик: 😶<br><br>
+      PRD убивает этот диалог в зародыше.
+    </div>
+  </div>
+
+  <h2>Структура PRD</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Раздел</th><th>Что должно быть</th><th>Почему важно</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Objective</strong></td><td>Зачем делаем, связь со стратегией</td><td>Без «зачем» команда теряет мотивацию</td></tr>
+      <tr><td><strong>User Stories</strong></td><td>«Как [роль], хочу [действие], чтобы [ценность]»</td><td>Фокус на пользователе, а не реализации</td></tr>
+      <tr><td><strong>Features</strong></td><td>Что входит с описанием поведения</td><td>Без этого разработчик придумывает сам</td></tr>
+      <tr><td><strong>NOT doing</strong></td><td>Явный scope out</td><td>Предотвращает «feature creep»</td></tr>
+      <tr><td><strong>Success Metrics</strong></td><td>Как поймём что релиз успешен</td><td>Без метрик невозможно учиться</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>MVP: не дешёвая версия, а инструмент обучения</h2>
+  <div class="ex"><div class="ex-l">MVP Zappos — 1999</div><p>Ник Суинмёрн проверял: «Люди купят обувь онлайн?» MVP: ходил в магазины, фотографировал обувь, выкладывал на сайт. Когда покупали — шёл в магазин, покупал за свои деньги, отправлял. Никакого склада. Гипотеза подтвердилась — потом строил бизнес.</p></div>
+  <div class="ex-ru"><div class="ex-l">🇷🇺 ВкусВилл — MVP «Избёнка»</div><p>Андрей Кривенко в 2009-м: один прилавок в одном магазине с 20 SKU под названием «Избёнка». Очереди выстроились на первой неделе. Только после этого строил сеть. Сегодня — 1 500+ магазинов. Один прилавок спас миллиарды инвестиций от неправильных решений.</p></div>
+
+  <!-- QUIZ 6 -->
+  <div class="quiz reveal" id="quiz6">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 6 — PRD и NPD</span></div>
+    <div class="qblock" id="q6_1">
+      <div class="qtext">1. Что такое MVP по определению?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q6_1',false,'MVP — не дешёвая версия финального продукта. Это принципиально разные вещи.')"><div class="qcircle"></div>Дешёвая версия продукта с минимальным функционалом</button>
+        <button class="qopt" onclick="ans(this,'q6_1',true,'Отлично! MVP — инструмент проверки гипотезы. Zappos не строил интернет-магазин — он проверял одну гипотезу «купят ли обувь онлайн?» с минимальными затратами.')"><div class="qcircle"></div>Самый быстрый и дешёвый способ проверить ключевую гипотезу</button>
+        <button class="qopt" onclick="ans(this,'q6_1',false,'MVP — это не прототип для инвесторов. MVP тестируется на реальных пользователях в реальных условиях.')"><div class="qcircle"></div>Красивый прототип для демонстрации инвесторам</button>
+      </div>
+      <div class="qfb" id="q6_1_fb"></div>
+    </div>
+    <div class="qscore" id="quiz6_score"></div>
+  </div>
+</div>
+
+<!-- S7 — TEAM -->
+<div class="div"></div>
+<div class="sec reveal" id="s7">
+  <div class="sec-label">07 — Команда</div>
+  <h1 class="sec-h">Управление командой<br>и <em>стейкхолдерами</em></h1>
+
+  <div class="g g3">
+    <div class="card card-spot"><span class="lbl">Проблема без роадмапа</span><div class="card-body">Каждый стейкхолдер приходит с «срочным» запросом. Команда переключается. Ничего не доделывается. Фокус размыт.</div></div>
+    <div class="card card-blue" style="padding:22px;"><span class="lbl" style="color:rgba(255,255,255,.5);">Роадмап как щит</span><div class="card-body">"Это не в плане на этот квартал. Вот наши приоритеты и почему они важнее." Аргументированный отказ — суперсила PM.</div></div>
+    <div class="card"><span class="lbl">Живой документ</span><div class="card-title">Меняется при изменении данных</div><div class="card-body">Роадмап — не контракт. Пересматривается каждый спринт. Жёсткий роадмап убивает адаптивность.</div></div>
+  </div>
+
+  <h2>Матрица стейкхолдеров</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Квадрант</th><th>Влияние</th><th>Интерес</th><th>Стратегия</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Управляй тщательно</strong></td><td>Высокое</td><td>Высокий</td><td>Вовлекай постоянно, согласуй решения</td></tr>
+      <tr><td><strong>Держи в курсе</strong></td><td>Высокое</td><td>Низкий</td><td>Регулярные апдейты, без лишних деталей</td></tr>
+      <tr><td><strong>Информируй</strong></td><td>Низкое</td><td>Высокий</td><td>Открытый доступ к информации</td></tr>
+      <tr><td><strong>Просто мониторь</strong></td><td>Низкое</td><td>Низкий</td><td>Минимум взаимодействия</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- QUIZ 7 -->
+  <div class="quiz reveal" id="quiz7">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 7 — Команда</span></div>
+    <div class="qblock" id="q7_1">
+      <div class="qtext">1. CEO компании просит срочно добавить фичу которой нет в роадмапе. Правильная реакция PM?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q7_1',false,'Немедленное выполнение без оценки — это не PM, это исполнитель. Роадмап существует именно для таких ситуаций.')"><div class="qcircle"></div>Немедленно добавить в спринт — CEO есть CEO</button>
+        <button class="qopt" onclick="ans(this,'q7_1',true,'Правильно! PM должен понять контекст и показать трейдофф. Если фича важна — она должна попасть в роадмап правильным путём, а не вытолкнуть другие приоритеты.')"><div class="qcircle"></div>Выяснить «зачем», показать трейдофф с текущими приоритетами, принять совместное решение</button>
+        <button class="qopt" onclick="ans(this,'q7_1',false,'Отказ без объяснений — это конфликт. PM не отказывает, PM ведёт диалог.')"><div class="qcircle"></div>Отказать — это нарушает roadmap</button>
+      </div>
+      <div class="qfb" id="q7_1_fb"></div>
+    </div>
+    <div class="qscore" id="quiz7_score"></div>
+  </div>
+</div>
+
+<!-- S8 — ROLLOUT -->
+<div class="div"></div>
+<div class="sec reveal" id="s8">
+  <div class="sec-label">08 — Запуск</div>
+  <h1 class="sec-h">Роллаут, эксперименты<br>и <em>принятие решений</em></h1>
+
+  <div class="g g3">
+    <div class="card card-dark" style="padding:22px;"><span class="lbl" style="color:rgba(255,255,255,.4);">Тип 1</span><div class="card-title" style="color:#fff;">💥 Big Bang</div><div class="card-body">Всем сразу. Максимальный охват — максимальный риск.</div></div>
+    <div class="card card-spot" style="padding:22px;"><span class="lbl">Тип 2</span><div class="card-title">📊 Phased</div><div class="card-body">1% → 5% → 25% → 100%. Мониторинг на каждом шаге.</div></div>
+    <div class="card card-blue" style="padding:22px;"><span class="lbl" style="color:rgba(255,255,255,.5);">Тип 3</span><div class="card-title">🐤 Canary</div><div class="card-body">5% рандомных пользователей. Автоматический откат при превышении error rate.</div></div>
+  </div>
+
+  <div class="ex-ru">
+    <div class="ex-l">🇷🇺 Сбер — антипример Big Bang</div>
+    <p>В 2021-м Сбер выкатил редизайн сразу 80 млн пользователям. Реакция: 1.7 звезды в App Store за неделю. «Где кнопка переводов?!» Команда тушила пожары несколько недель. При 80 млн пользователях даже 0.1% негативной реакции = 80 000 злых людей в App Store. Phased rollout с 1% спас бы репутацию.</p>
+    <p style="margin-top:6px;font-size:12px;color:var(--t3);">За чужой счёт учиться — лучший способ обучения. 😅</p>
+  </div>
+
+  <h2>RICE-приоритизация</h2>
+  <div class="formula">RICE = (Reach × Impact × Confidence%) / Effort<span class="fn">Reach=юзеров/квартал · Impact: 3=massive, 2=high, 1=medium · Confidence: 100/80/50% · Effort=person-months</span></div>
+
+  <div class="g g2">
+    <div class="card"><span class="lbl">HiPPO-эффект</span><div class="card-body" style="font-size:13px;">Решения принимает <strong>H</strong>ighest <strong>P</strong>aid <strong>P</strong>erson's <strong>O</strong>pinion. «Потому что директор так сказал». 🇷🇺 «Добавьте кнопку — ну просто кнопку, это же легко!» — любой стейкхолдер в любой российской компании, когда-либо.</div></div>
+    <div class="card"><span class="lbl">Feature Factory</span><div class="card-body" style="font-size:13px;">Метрика: «сколько выпустили» вместо «на что повлияли». «Мы выпустили 47 фич за квартал!» звучит как успех. Но если retention упал — это 47 способов потерять время.</div></div>
+  </div>
+
+  <!-- QUIZ 8 -->
+  <div class="quiz reveal" id="quiz8">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 8 — Роллаут</span></div>
+    <div class="qblock" id="q8_1">
+      <div class="qtext">1. Сбер выкатил редизайн сразу 80 млн пользователям и получил шторм негативных отзывов. Как это называется и что нужно было сделать?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q8_1',false,'A/B тест проверяет гипотезы о конверсии. Это другой инструмент.')"><div class="qcircle"></div>Плохой A/B тест — нужно было провести нормальное исследование</button>
+        <button class="qopt" onclick="ans(this,'q8_1',true,'Верно! Big Bang роллаут при большой аудитории — высокорисковая стратегия. Phased rollout (1% → 5% → 25%) позволил бы поймать проблемы раньше и откатиться без урона репутации.')"><div class="qcircle"></div>Big Bang роллаут — нужно было использовать Phased или Canary подход</button>
+        <button class="qopt" onclick="ans(this,'q8_1',false,'Это не вопрос времени, а вопрос стратегии выкатки. Даже лучший редизайн может вызвать сопротивление при резком изменении.')"><div class="qcircle"></div>Плохой редизайн — нужно было лучше проработать UI</button>
+      </div>
+      <div class="qfb" id="q8_1_fb"></div>
+    </div>
+    <div class="qscore" id="quiz8_score"></div>
+  </div>
+</div>
+
+<!-- S9 — STRATEGY -->
+<div class="div"></div>
+<div class="sec reveal" id="s9">
+  <div class="sec-label">09 — Стратегия</div>
+  <h1 class="sec-h">Продуктовая <em>стратегия</em></h1>
+
+  <div class="assoc">
+    <div class="assoc-icon">🧭</div>
+    <div class="assoc-body">
+      <strong>Стратегия ≠ список фич</strong>
+      Стратегия — «куда» и «почему». Тактика — «как» и «что». Jeff Bezos в 1997: «В долгосрочной перспективе интересы клиентов и акционеров совпадают» — это стратегия. Кнопка «купить в 1 клик» — тактика этой стратегии.
+    </div>
+  </div>
+
+  <h2>Vision vs Mission</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Vision — куда идём</th><th>Mission — как идём</th></tr></thead>
+    <tbody>
+      <tr><td>Google</td><td>«Организовать всю мировую информацию»</td><td>«Предоставить доступ к информации в 1 клик»</td></tr>
+      <tr><td>Tesla</td><td>«Ускорить переход к устойчивой энергетике»</td><td>«Создавать лучшие электромобили»</td></tr>
+      <tr><td>🇷🇺 Яндекс</td><td>«Помочь людям решать задачи в жизни»</td><td>«Технологии нужные людям каждый день»</td></tr>
+      <tr><td>🇷🇺 Тинькофф</td><td>«Финансовый супермаркет в кармане»</td><td>«Лучший цифровой банк без офисов»</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>7 источников конкурентного преимущества</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Сила</th><th>Суть</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Scale Economies</strong></td><td>С объёмом снижаются затраты</td><td>Amazon логистика; 🇷🇺 Ozon склады</td></tr>
+      <tr><td><strong>Network Effects</strong></td><td>Продукт ценнее с каждым новым пользователем</td><td>WhatsApp; 🇷🇺 ВКонтакте — 100 млн пользователей делают его незаменимым</td></tr>
+      <tr><td><strong>Counter-Positioning</strong></td><td>Новая модель которую конкурент не может скопировать</td><td>Netflix vs Blockbuster; 🇷🇺 Тинькофф vs Сбер — «без отделений» Сбер не мог скопировать не закрыв 15 000 офисов</td></tr>
+      <tr><td><strong>Switching Costs</strong></td><td>Высокая цена смены поставщика</td><td>Salesforce; 🇷🇺 1С — бухгалтерия 20 лет на 1С, переход = обучение всех сотрудников</td></tr>
+      <tr><td><strong>Branding</strong></td><td>Устойчивая ассоциация с ценностями</td><td>Apple; 🇷🇺 Wildberries = «маркетплейс» в голове россиян</td></tr>
+      <tr><td><strong>Cornered Resource</strong></td><td>Эксклюзивный доступ к ценному активу</td><td>🇷🇺 Яндекс: данные о поведении 90 млн россиян в поиске. Ни у кого нет такой карты намерений</td></tr>
+      <tr><td><strong>Process Power</strong></td><td>Уникальные процессы которые невозможно скопировать</td><td>Toyota Production System — 40 лет и никто не повторил</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- QUIZ 9 -->
+  <div class="quiz reveal" id="quiz9">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 9 — Стратегия</span></div>
+    <div class="qblock" id="q9_1">
+      <div class="qtext">1. Тинькофф создал банк без отделений. Это какой источник конкурентного преимущества по Helmer?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q9_1',false,'Scale Economies — это про снижение затрат с ростом объёма. Здесь речь о другом.')"><div class="qcircle"></div>Scale Economies — банк большой и затраты ниже</button>
+        <button class="qopt" onclick="ans(this,'q9_1',true,'Точно! Counter-Positioning: Тинькофф предложил модель которую Сбер не мог скопировать без того чтобы закрыть 15 000 офисов и уволить сотни тысяч сотрудников. Это и есть counter-positioning.')"><div class="qcircle"></div>Counter-Positioning — Сбер не может скопировать не разрушив свою сеть офисов</button>
+        <button class="qopt" onclick="ans(this,'q9_1',false,'Network Effects — это когда продукт ценнее с каждым новым пользователем. Банк — не сетевой эффект.')"><div class="qcircle"></div>Network Effects — больше клиентов = лучше для всех</button>
+      </div>
+      <div class="qfb" id="q9_1_fb"></div>
+    </div>
+    <div class="qscore" id="quiz9_score"></div>
+  </div>
+</div>
+
+<!-- ═══════ S10 — PRACTICE ═══════ -->
+<div class="div"></div>
+<div class="sec reveal" id="s10">
+  <div class="sec-label">10 — Практика</div>
+  <h1 class="sec-h">Реальные кейсы —<br><em>готовься к работе</em></h1>
+  <p class="sec-desc">Теория без практики — это красивые слова. Вот 6 задач из реальной PM-жизни.</p>
+
+  <div class="practice">
+    <div class="prac-head"><span class="prac-badge">Практика</span><span class="prac-title">6 кейсов для портфолио</span></div>
+    <div class="case-grid">
+      <div class="case-card">
+        <span class="case-tag">Кейс 01 · JTBD</span>
+        <div class="case-title">Яндекс Лавка: почему люди заказывают в 23:00?</div>
+        <div class="case-body">Retention у ночных пользователей ниже чем у дневных. Нужно понять «работу» которую нанимают сервис выполнять в позднее время.</div>
+        <div class="case-task"><strong>Задача</strong>Составь гайд для интервью. Сформулируй 5 вопросов которые раскроют реальный JTBD ночного заказчика. Что ты выяснишь — как изменишь продукт?</div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">Кейс 02 · Метрики</span>
+        <div class="case-title">Авито: конверсия упала на 15%, причина неизвестна</div>
+        <div class="case-body">Дашборд показывает падение конверсии «просмотр → контакт». Аналитики говорят «нет данных о причине». Нужен системный подход.</div>
+        <div class="case-task"><strong>Задача</strong>Построй дерево гипотез: минимум 6 причин падения конверсии. Распредели по RICE. Какую проверяешь первой и почему?</div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">Кейс 03 · Приоритизация</span>
+        <div class="case-title">Тинькофф: бэклог на 6 месяцев работы, спринт 2 недели</div>
+        <div class="case-body">В бэклоге 47 задач. CEO хочет инвестиции и просит мобильный кошелёк. Продажи просят CRM-интеграцию. Пользователи просят тёмную тему.</div>
+        <div class="case-task"><strong>Задача</strong>Оцени три задачи по RICE. Что делаешь в этом спринте? Как объясняешь CEO что его запрос не первый? Напиши 3 предложения.</div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">Кейс 04 · PRD</span>
+        <div class="case-title">ВкусВилл: добавить доставку за 1 час</div>
+        <div class="case-body">Бизнес хочет конкурировать с Яндекс Лавкой. Команда разработки просит чёткое ТЗ. У тебя 2 дня на PRD.</div>
+        <div class="case-task"><strong>Задача</strong>Напиши структуру PRD: Objective, 3 User Stories, 3 метрики успеха и 3 вещи которые NOT doing. Какой раздел самый важный — и почему?</div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">Кейс 05 · Стратегия</span>
+        <div class="case-title">Новый стартап: маркетплейс услуг для фрилансеров</div>
+        <div class="case-body">Есть Kwork, YouDo, FL.ru. Ты выходишь на рынок. Нужно определить конкурентное преимущество и стратегию первых 6 месяцев.</div>
+        <div class="case-task"><strong>Задача</strong>Выбери один из 7 Powers Helmer для своего продукта. Обоснуй почему именно он. Сформулируй Vision (1 предложение) и 3 KPI на 6 месяцев.</div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">Кейс 06 · Роллаут</span>
+        <div class="case-title">hh.ru: новый алгоритм ранжирования вакансий</div>
+        <div class="case-body">Новый алгоритм лучше по внутренним тестам. Но риск: часть соискателей перестанет видеть привычные результаты и уйдёт.</div>
+        <div class="case-task"><strong>Задача</strong>Выбери стратегию роллаута: Big Bang, Phased или Canary. Обоснуй. Какие метрики мониторишь в первые 48 часов? Что является сигналом для отката?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ 10 -->
+  <div class="quiz reveal" id="quiz10">
+    <div class="qhead"><span class="qbadge">Тест</span><span class="qtitle">Глава 10 — Практика</span></div>
+    <div class="qblock" id="q10_1">
+      <div class="qtext">1. Ты PM в стартапе. Инвестор спрашивает: «Как вы собираетесь конкурировать с Ozon?» Лучший ответ в духе 7 Powers:</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q10_1',false,'«Мы лучше» — не стратегия. Ozon тоже скажет что они лучше. Нужно объяснить структурное преимущество.')"><div class="qcircle"></div>«У нас лучший UX и более быстрая доставка»</button>
+        <button class="qopt" onclick="ans(this,'q10_1',true,'Отлично! Это Counter-Positioning. Ozon не может уйти в узкую нишу не потеряв основной бизнес. А ты можешь выиграть именно в этой нише — через знание клиента, специализированный каталог и сообщество.')"><div class="qcircle"></div>«Мы фокусируемся на нише [X] где Ozon не может конкурировать без ущерба для основного бизнеса»</button>
+        <button class="qopt" onclick="ans(this,'q10_1',false,'Снижение цены — это не долгосрочное преимущество. Ozon легко опустит цены ещё ниже за счёт масштаба.')"><div class="qcircle"></div>«Мы будем продавать дешевле»</button>
+      </div>
+      <div class="qfb" id="q10_1_fb"></div>
+    </div>
+    <div class="qscore" id="quiz10_score"></div>
+  </div>
+</div>
+
+<!-- ═══════ S11 — BOOKS ═══════ -->
+<div class="div"></div>
+<div class="sec reveal" id="s11">
+  <div class="sec-label">11 — Библиотека</div>
+  <h1 class="sec-h">12 must-read книг<br>каждого <em>продакта</em></h1>
+  <p class="sec-desc">Начни с Inspired. Остальные читай по мере роста.</p>
+
+  <div class="bgrid">
+    <div class="bcard"><div class="bspine" style="background:#e8f0fb;">📘</div><div class="bi"><h4>Inspired</h4><div class="auth">Marty Cagan · 2018</div><p>Библия PM. Missionaries vs Mercenaries. Как устроены команды в Amazon/Google/Netflix. Обязательна.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#e8f5f1;">📗</div><div class="bi"><h4>Continuous Discovery Habits</h4><div class="auth">Teresa Torres · 2021</div><p>Opportunity Solution Tree. Как интегрировать user research в еженедельный ритм.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#fef4e8;">📙</div><div class="bi"><h4>Escaping the Build Trap</h4><div class="auth">Melissa Perri · 2018</div><p>Почему компании строят больше фич и меньше создают ценность. Output vs Outcome.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#fdeef1;">📕</div><div class="bi"><h4>The Lean Startup</h4><div class="auth">Eric Ries · 2011</div><p>Build-Measure-Learn. Pivot vs persevere. MVP как инструмент обучения.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#e8f0fb;">📘</div><div class="bi"><h4>Crossing the Chasm</h4><div class="auth">Geoffrey Moore · 2014</div><p>Пропасть между early adopters и массовым рынком. Bowling Pin Strategy. Обязательна для B2B.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#eef0f8;">📘</div><div class="bi"><h4>7 Powers</h4><div class="auth">Hamilton Helmer · 2016</div><p>7 источников устойчивого конкурентного преимущества. Обязательна для стратегии.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#fef4e8;">📙</div><div class="bi"><h4>Good Strategy Bad Strategy</h4><div class="auth">Richard Rumelt · 2011</div><p>Что такое настоящая стратегия. Диагноз + guiding policy + coherent actions.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#e8f5f1;">📗</div><div class="bi"><h4>Don't Make Me Think</h4><div class="auth">Steve Krug · 2014</div><p>Классика UX. Принципы юзабилити которые не устаревают.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#fdeef1;">📕</div><div class="bi"><h4>Radical Candor</h4><div class="auth">Kim Scott · 2017</div><p>Как давать честную обратную связь не разрушая отношения.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#e8f0fb;">📘</div><div class="bi"><h4>The Making of a Manager</h4><div class="auth">Julie Zhuo · 2019</div><p>Первый VP Design Facebook честно о первых годах в руководящей роли.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#eef0f8;">📘</div><div class="bi"><h4>Empowered</h4><div class="auth">Marty Cagan · 2020</div><p>Как строить empowered product teams. Продолжение Inspired.</p></div></div>
+    <div class="bcard"><div class="bspine" style="background:#fef4e8;">📙</div><div class="bi"><h4>The Lean Product Playbook</h4><div class="auth">Dan Olsen · 2015</div><p>Практический гайд по поиску product-market fit с шаблонами.</p></div></div>
+  </div>
+
+  <!-- QUIZ 11 -->
+  <div class="quiz reveal" id="quiz11">
+    <div class="qhead"><span class="qbadge">Финальный тест</span><span class="qtitle">Итоговая проверка</span></div>
+    <div class="qblock" id="q11_1">
+      <div class="qtext">1. Ты прочитал курс целиком. Выбери утверждение которое НЕВЕРНО:</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q11_1',false,'Это верно. PM управляет через убеждение, данные и влияние — не через административную власть.')"><div class="qcircle"></div>PM управляет командой без прямых полномочий — через влияние и данные</button>
+        <button class="qopt" onclick="ans(this,'q11_1',true,'Неверно! MVP — это самый быстрый способ проверить гипотезу. Это НЕ дешёвая версия финального продукта. Смешивать эти понятия — классическая ошибка.')"><div class="qcircle"></div>MVP — это дешёвая и быстрая версия финального продукта</button>
+        <button class="qopt" onclick="ans(this,'q11_1',false,'Это верно. Корреляция говорит о связи, но не доказывает причинность. Для доказательства нужен эксперимент.')"><div class="qcircle"></div>Корреляция метрик не означает причинно-следственную связь</button>
+      </div>
+      <div class="qfb" id="q11_1_fb"></div>
+    </div>
+    <div class="qblock" id="q11_2">
+      <div class="qtext">2. Компания запрашивает у PM список «100 фич которые нужно сделать». Что это симптом?</div>
+      <div class="qopts">
+        <button class="qopt" onclick="ans(this,'q11_2',false,'Наоборот — это признак Feature Factory. Здоровая компания думает результатами, а не списком фич.')"><div class="qcircle"></div>Здоровой продуктовой культуры — компания знает чего хочет</button>
+        <button class="qopt" onclick="ans(this,'q11_2',true,'Точно! Feature Factory — команда строит фичи, а не решает проблемы. Вопрос «что сделать?» без вопроса «какую проблему решаем?» — это симптом. Правильный подход: «какой результат хотим достичь — и как его измерим?»')"><div class="qcircle"></div>Feature Factory — команда думает фичами, а не результатами</button>
+        <button class="qopt" onclick="ans(this,'q11_2',false,'Это не вопрос дизайна. Проблема в product strategy и culture.')"><div class="qcircle"></div>Плохого UX — нужно нанять дизайнера</button>
+      </div>
+      <div class="qfb" id="q11_2_fb"></div>
+    </div>
+    <div class="qscore" id="quiz11_score"></div>
+  </div>
+</div>
+
+</div><!-- end locked_content -->
+
+<!-- ═══════ FOOTER ═══════ -->
+<div class="footer-box reveal" style="margin-top:64px;">
+  <div class="fh">Ты готова к работе<br>продакт-менеджером ⭐</div>
+  <p class="fp">На собеседовании ты говоришь «JTBD» когда другие говорят «потребности». Ты говоришь «LTV/CAC 3:1» когда другие говорят «нужно считать деньги». Ты знаешь что такое canary release когда другие говорят «выкатим всем». Используй силу во благо.</p>
+  <div style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px;">Автор: <strong style="color:rgba(255,255,255,.6);">Колпачкова Елизавета</strong> · 2026</div>
+  <div class="fstats">
+    <div class="fstat"><div class="n">11</div><div class="l">Глав</div></div>
+    <div class="fstat"><div class="n">11</div><div class="l">Тестов</div></div>
+    <div class="fstat"><div class="n">6</div><div class="l">Кейсов</div></div>
+    <div class="fstat"><div class="n">12</div><div class="l">Книг</div></div>
+  </div>
+</div>
+
+</div><!-- end page -->
+
+<script>
+/* ── NAV ── */
+function go(id,el){
+  const target=document.getElementById(id);
+  if(!target)return;
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+const secIds=['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11'];
+window.addEventListener('scroll',()=>{
+  let a=0;
+  secIds.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<160)a=i;
+  });
+  document.querySelectorAll('.nb').forEach((b,i)=>b.classList.toggle('on',i===a));
+});
+
+/* ── ACCORDION ── */
+function tog(h){h.parentElement.classList.toggle('open');}
+
+/* ── QUIZ ── */
+const quizState={};
+function ans(btn,qid,correct,feedback){
+  if(quizState[qid])return;
+  quizState[qid]=true;
+  const block=document.getElementById(qid);
+  block.querySelectorAll('.qopt').forEach(o=>o.classList.add('disabled'));
+  btn.classList.add(correct?'correct':'wrong');
+  btn.querySelector('.qcircle').textContent=correct?'✓':'✗';
+  // if wrong, show correct one
+  if(!correct){
+    const opts=block.querySelectorAll('.qopt');
+    opts.forEach(o=>{
+      if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes('true')&&!o.classList.contains('wrong')){
+        o.classList.add('correct');
+        o.querySelector('.qcircle').textContent='✓';
+      }
+    });
+  }
+  const fb=document.getElementById(qid+'_fb');
+  fb.textContent=feedback;
+  fb.className='qfb show '+(correct?'ok':'bad');
+  // update score
+  const quizId=qid.split('_')[0];
+  updateScore(quizId);
+}
+function updateScore(quizId){
+  const el=document.getElementById(quizId+'_score');
+  if(!el)return;
+  const blocks=document.getElementById(quizId).querySelectorAll('.qblock');
+  let answered=0,correct=0;
+  blocks.forEach(b=>{
+    const id=b.id;
+    if(quizState[id]){
+      answered++;
+      if(b.querySelector('.qopt.correct'))correct++;
+    }
+  });
+  if(answered===blocks.length){
+    const pct=Math.round(correct/blocks.length*100);
+    let msg='';
+    if(pct===100)msg='🎉 Идеально! Всё правильно!';
+    else if(pct>=50)msg='👍 Неплохо! Перечитай объяснения к ошибкам.';
+    else msg='📖 Стоит перечитать главу. Всё придёт с практикой!';
+    el.innerHTML=`<strong>${correct} / ${blocks.length}</strong> — ${pct}% · ${msg}`;
+    el.className='qscore show';
+  }
+}
+
+/* ── PAYWALL ── */
+const PASS='0000';
+function unlock(){
+  const input=document.getElementById('pw_input');
+  const err=document.getElementById('pw_err');
+  if(input.value===PASS){
+    document.getElementById('paywall_section').style.display='none';
+    document.getElementById('locked_content').style.display='block';
+    document.getElementById('pw_err').classList.remove('show');
+    // smooth scroll to ch3
+    setTimeout(()=>{
+      const s3=document.getElementById('s3');
+      if(s3)s3.scrollIntoView({behavior:'smooth',block:'start'});
+    },200);
+    // reveal animations for unlocked content
+    observeReveal();
+  } else {
+    err.classList.add('show');
+    input.value='';
+    input.focus();
+    input.style.borderColor='#c0392b';
+    setTimeout(()=>{input.style.borderColor='';},1200);
+  }
+}
+document.getElementById('pw_input').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+
+/* ── SCROLL REVEAL ── */
+function observeReveal(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+  },{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+observeReveal();
+
+/* ── FADE IN COVER ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.fade-up,.fade-up-2,.fade-up-3').forEach(el=>{
+    el.style.opacity='0';
+    el.style.transform='translateY(20px)';
+  });
+  setTimeout(()=>{
+    document.querySelectorAll('.fade-up,.fade-up-2,.fade-up-3').forEach(el=>{
+      el.style.transition='opacity .65s ease, transform .65s ease';
+      el.style.opacity='1';
+      el.style.transform='none';
+    });
+  },100);
+});
+</script>
+</body>
+</html>
