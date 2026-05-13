@@ -385,6 +385,12 @@ blockquote cite{font-style:normal;font-size:11px;color:var(--blue);display:block
   .main-inner{padding-top:60px;}
   .cover{padding-top:60px;}
 }
+
+.platform-txt{font-size:11px;color:var(--t3);margin-bottom:8px;font-weight:500;}
+.price-txt{font-size:12px;font-weight:600;color:var(--blue);margin-top:10px;padding-top:10px;border-top:1px solid var(--bd);}
+.course-card h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.course-card p{font-size:12.5px;color:var(--t2);line-height:1.55;margin:0;}
+
 </style>
 </head>
 <body>
@@ -1150,6 +1156,375 @@ blockquote cite{font-style:normal;font-size:11px;color:var(--blue);display:block
   </div>
 </div>
 
+
+<!-- ════════════════════════════════════════
+     ГЛАВА 5 — ИССЛЕДОВАНИЯ
+════════════════════════════════════════ -->
+<div class="div"></div>
+<div class="chapter" id="ch5">
+  <div class="ch-label">05 — Исследования</div>
+  <h1 class="ch-h">Качественные и<br><em>количественные исследования</em></h1>
+  <p class="ch-sub">Два вида данных — два глаза. Одним глазом видишь плоско. Оба вместе дают объём.</p>
+
+  <div class="callout callout-dark">
+    <div class="call-icon">👁️</div>
+    <div class="call-body"><strong>Качественное vs Количественное</strong>Качественные методы отвечают «ПОЧЕМУ?» — они дают понимание мотивов. Количественные отвечают «СКОЛЬКО?» — они дают масштаб. Только качественное: «анекдотальные данные». Только количественное: «знаю что происходит, не знаю почему». Лучшие PM используют оба метода вместе.</div>
+  </div>
+
+  <h2>Методы качественного исследования</h2>
+  <div class="grid g3">
+    <div class="card"><span class="lbl">Метод 1</span><div class="ctitle">🎤 Глубинные интервью</div><div class="cbody">1-на-1, 45–60 минут. Открытые вопросы. Лучший метод для понимания мотивов и болей. Минимум 8–10 интервью для нахождения паттернов.</div></div>
+    <div class="card card-spot"><span class="lbl">Метод 2</span><div class="ctitle">🖥️ Usability-тесты</div><div class="cbody">Пользователь выполняет задачи пока ты наблюдаешь. Метод «думай вслух». 5 пользователей выявляют 85% проблем (Нильсен). Дёшево и быстро.</div></div>
+    <div class="card"><span class="lbl">Метод 3</span><div class="ctitle">📔 Дневниковые исследования</div><div class="cbody">Пользователи ведут записи об опыте в реальном времени. Хорошо для ситуативного использования: поездки, редкие события.</div></div>
+    <div class="card card-spot"><span class="lbl">Метод 4</span><div class="ctitle">👥 Фокус-группы</div><div class="cbody">6–10 человек, модератор. Хорошо для восприятия концепций. Плохо для UX — влияние группы искажает индивидуальные ответы.</div></div>
+    <div class="card"><span class="lbl">Метод 5</span><div class="ctitle">🏠 Ethnographic Research</div><div class="cbody">Наблюдение в естественной среде. Самый дорогой но реалистичный метод. Jack Dorsey работал водителем Uber чтобы понять опыт изнутри.</div></div>
+    <div class="card card-spot"><span class="lbl">Метод 6</span><div class="ctitle">🎯 Contextual Interviews</div><div class="cbody">Интервью прямо в момент использования продукта — в контексте реальной задачи, а не в офисной переговорке.</div></div>
+  </div>
+
+  <h2>Правила проведения интервью</h2>
+  <div class="acc">
+    <div class="ac open"><div class="ah" onclick="tog(this)">1. Спрашивай о прошлом, не о будущем<span class="ar">▾</span></div><div class="ab"><p>«Расскажи последний раз когда ты столкнулся с этой проблемой» — ценнее чем «Хотел бы ты такую функцию?». Прошлое поведение — реальные данные. Гипотетические ответы о будущем — wishful thinking.</p></div></div>
+    <div class="ac"><div class="ah" onclick="tog(this)">2. Техника 5 почему — ищи корень<span class="ar">▾</span></div><div class="ab"><p>«Это неудобно» → Почему? → «Много шагов» → Почему это плохо? → «Теряю концентрацию» → Почему? → «Работаю в нескольких задачах». Истинная боль: переключение контекста. Первый ответ — поверхность, пятый — корень.</p></div></div>
+    <div class="ac"><div class="ah" onclick="tog(this)">3. Не подводи к ответу и не давай придумывать решения<span class="ar">▾</span></div><div class="ab"><p>«Вам нравится наша новая функция?» — плохо (leading). «Что вы замечаете здесь?» — хорошо. «Добавьте красную кнопку слева» — не принимай как требование. Верни к боли: «Какую проблему это решит для тебя?»</p></div></div>
+    <div class="ac"><div class="ah" onclick="tog(this)">4. Помни — люди описывают идеальное поведение, не реальное<span class="ar">▾</span></div><div class="ab"><p>«Я всегда читаю Terms of Service». «Я никогда не покупаю импульсивно». Именно поэтому наблюдение за реальным поведением + интервью = лучше чем только интервью. Данные поведения (аналитика, session recordings) дополняют слова.</p></div></div>
+    <div class="ac"><div class="ah" onclick="tog(this)">5. Проводи регулярно — continuous discovery<span class="ar">▾</span></div><div class="ab"><p>Teresa Torres: минимум 1 интервью в неделю с реальным пользователем. Это не квартальный research sprint — это постоянный пульс понимания клиента. Накапливаешь инсайты непрерывно.</p></div></div>
+  </div>
+
+  <div class="exru">
+    <div class="exru-l">🇷🇺 HeadHunter — страх отказа раскрытый через интервью</div>
+    <p>hh.ru заметил: соискатели просматривают вакансии, но не откликаются. Аналитики думали «алгоритм подбора плохой». Провели интервью. Реальный ответ: соискатели <em>стеснялись откликаться</em> — боялись показаться неподходящими. Добавили «подписаться на вакансию» как промежуточный шаг. Конверсия выросла. Проблему нашли не через дашборд — через разговор с людьми.</p>
+    <p style="margin-top:6px;font-size:12px;color:var(--t3);">Мораль: дашборд говорит «конверсия упала». Почему — знает только пользователь.</p>
+  </div>
+
+  <h2>Количественные методы и базовая статистика</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Концепция</th><th>Суть</th><th>Применение PM</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Mean/Median/Mode</strong></td><td>Среднее / медиана / мода</td><td>При «китах» в данных — используй медиану, не среднее</td></tr>
+        <tr><td><strong>Statistical Significance</strong></td><td>p-value &lt; 0.05 — результат не случаен</td><td>Обязательно для A/B тестов — без неё победитель может быть ложным</td></tr>
+        <tr><td><strong>Sample Size</strong></td><td>Минимальный размер выборки</td><td>Рассчитывай до запуска теста. Маленькая выборка = ненадёжный результат</td></tr>
+        <tr><td><strong>Cohort Analysis</strong></td><td>Сравнение групп по дате регистрации</td><td>Видеть как меняется retention после изменений продукта</td></tr>
+        <tr><td><strong>Funnel Analysis</strong></td><td>Где теряются пользователи по шагам</td><td>Находить узкие места в onboarding, purchase flow</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <div class="call-icon">⚠️</div>
+    <div class="call-body"><strong>Корреляция НЕ равна причинности!</strong>Стартап: «пользователи смотрящие туториалы дольше остаются». Сделали туториалы обязательными. Retention упал. Причина: туториалы смотрели самые мотивированные — они бы остались и без них. Принудительный туториал отпугнул остальных. Всегда спрашивай: «Нет ли скрытой третьей переменной?»</div>
+  </div>
+
+  <div class="quiz" id="quiz5">
+    <div class="quiz-head"><span class="quiz-badge">Тест</span><span class="quiz-title">Глава 5 — Исследования</span></div>
+    <div class="quiz-q" id="q5_1">
+      <div class="quiz-q-text">1. Аналитика показывает: retention падает на 3-й день. Что делаешь первым?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q5_1',false,'Переделать онбординг без понимания причины — решение вслепую. Онбординг может вообще не быть проблемой.')"><div class="quiz-circle"></div>Сразу переделываю онбординг</button>
+        <button class="quiz-opt" onclick="qa(this,'q5_1',true,'Верно! Аналитика говорит ЧТО происходит, но не ПОЧЕМУ. Интервью с ушедшими даст настоящие причины. Только потом проектируем решение.')"><div class="quiz-circle"></div>Провожу интервью с пользователями которые ушли на 3-й день</button>
+        <button class="quiz-opt" onclick="qa(this,'q5_1',false,'A/B тест без понимания причины — стрельба вслепую. Что именно тестировать если не знаешь причину?')"><div class="quiz-circle"></div>Запускаю A/B тест нового интерфейса</button>
+      </div>
+      <div class="quiz-fb" id="q5_1_fb"></div>
+    </div>
+    <div class="quiz-q" id="q5_2">
+      <div class="quiz-q-text">2. Какой тип количественного исследования единственный доказывает причинно-следственную связь?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q5_2',false,'Описательное отвечает на «сколько?» — причинность не доказывает.')"><div class="quiz-circle"></div>Описательное исследование</button>
+        <button class="quiz-opt" onclick="qa(this,'q5_2',false,'Корреляционное показывает связь переменных, но не доказывает что одно вызывает другое.')"><div class="quiz-circle"></div>Корреляционное исследование</button>
+        <button class="quiz-opt" onclick="qa(this,'q5_2',true,'Правильно! Только эксперимент с рандомизацией (A/B тест) доказывает причинность. Мы контролируем одну переменную и измеряем результат.')"><div class="quiz-circle"></div>Экспериментальное (A/B тест с рандомизацией)</button>
+      </div>
+      <div class="quiz-fb" id="q5_2_fb"></div>
+    </div>
+    <div class="quiz-q" id="q5_3">
+      <div class="quiz-q-text">3. По Нильсену, сколько пользователей достаточно для usability-теста чтобы выявить ~85% проблем?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q5_3',false,'20 пользователей избыточно. После 5–6 новые проблемы почти перестают находиться.')"><div class="quiz-circle"></div>20 пользователей</button>
+        <button class="quiz-opt" onclick="qa(this,'q5_3',true,'Верно! Jakob Nielsen доказал: 5 пользователей выявляют ~85% usability-проблем. Это позволяет проводить быстрые и дешёвые тесты без потери качества.')"><div class="quiz-circle"></div>5 пользователей</button>
+        <button class="quiz-opt" onclick="qa(this,'q5_3',false,'1–2 пользователя недостаточно для нахождения паттернов.')"><div class="quiz-circle"></div>1–2 пользователя</button>
+      </div>
+      <div class="quiz-fb" id="q5_3_fb"></div>
+    </div>
+    <div class="quiz-score" id="quiz5_score"></div>
+  </div>
+</div>
+
+<!-- ════════ ГЛАВА 6 ════════ -->
+<div class="div"></div>
+<div class="chapter" id="ch6">
+  <div class="ch-label">06 — Документация</div>
+  <h1 class="ch-h">Гипотезы, PRD<br>и <em>разработка нового продукта</em></h1>
+  <p class="ch-sub">От «у меня есть идея» до «команда знает что строить» — это задача PM.</p>
+
+  <h2>PRD — Product Requirements Document</h2>
+  <div class="callout callout-dark">
+    <div class="call-icon">📐</div>
+    <div class="call-body"><strong>PRD = архитектурный чертёж</strong>Без чертежа архитектор видит небоскрёб, а прораб строит гараж. 🇷🇺 Диалог без PRD — PM: «нужна кнопка в корзину». Разработчик через 3 недели: «Готово!». PM: «Но это не та корзина...». Разработчик: 😶. PRD предотвращает этот диалог.</div>
+  </div>
+
+  <div class="acc">
+    <div class="ac open"><div class="ah" onclick="tog(this)">Objective — Зачем делаем<span class="ar">▾</span></div><div class="ab"><p>Почему именно сейчас? Какую стратегическую цель решает? Связь с OKR. Без ответа на «зачем» команда теряет мотивацию и не принимает самостоятельных решений в нестандартных ситуациях.</p></div></div>
+    <div class="ac"><div class="ah" onclick="tog(this)">User Stories — Кто и что хочет<span class="ar">▾</span></div><div class="ab"><p>«Как [роль], я хочу [действие], чтобы [ценность]». Фокус на пользователе, не на технической реализации. Пример: «Как менеджер, я хочу дашборд метрик в реальном времени, чтобы быстро реагировать на отклонения».</p></div></div>
+    <div class="ac"><div class="ah" onclick="tog(this)">NOT doing — Явный scope out ★<span class="ar">▾</span></div><div class="ab"><p>Самый недооценённый раздел PRD. Предотвращает feature creep — каждый стейкхолдер читает что НЕ входит. «В этом релизе нет интеграции с CRM — это следующий квартал». Без этого раздела каждый добавляет «небольшую» просьбу которая в сумме удваивает объём.</p></div></div>
+    <div class="ac"><div class="ah" onclick="tog(this)">Success Metrics — Как поймём что готово<span class="ar">▾</span></div><div class="ab"><p>Конкретные метрики которые изменятся если справились. «Completion rate онбординга вырастет с 45% до 65%». Без метрик невозможно учиться на результатах. Релиз без метрик = выстрел в темноте.</p></div></div>
+  </div>
+
+  <h2>MVP — 6 типов</h2>
+  <div class="grid g3">
+    <div class="card card-spot"><span class="lbl">Тип 1</span><div class="ctitle">Landing Page</div><div class="cbody">Страница с кнопкой «Купить» → «Скоро». Считаем клики — есть ли спрос?</div></div>
+    <div class="card"><span class="lbl">Тип 2</span><div class="ctitle">Concierge MVP</div><div class="cbody">Вручную делаем то что продукт будет делать автоматически. Проверяем идею без кода.</div></div>
+    <div class="card card-spot"><span class="lbl">Тип 3</span><div class="ctitle">Wizard of Oz</div><div class="cbody">Пользователь думает это AI — за экраном человек. Amazon Go на старте. Спрос доказан до инвестиций в технологию.</div></div>
+    <div class="card"><span class="lbl">Тип 4</span><div class="ctitle">Fake Door Test</div><div class="cbody">Кнопка несуществующей фичи. Клики — есть спрос. Нет кликов — не строим.</div></div>
+    <div class="card card-spot"><span class="lbl">Тип 5</span><div class="ctitle">Single Feature</div><div class="cbody">Продукт с одной главной фичей. Всё остальное потом. Фокус на главной ценности.</div></div>
+    <div class="card"><span class="lbl">Тип 6 ★</span><div class="ctitle">Piecemeal</div><div class="cbody">Typeform + Airtable + Zapier вместо кастомной разработки. Бизнес-модель без единой строки кода.</div></div>
+  </div>
+
+  <div class="exru">
+    <div class="exru-l">🇷🇺 ВкусВилл — MVP одного прилавка</div>
+    <p>Один прилавок «Избёнка» с 20 SKU натуральных продуктов в 2009-м. Очереди на первой неделе — гипотеза «люди заплатят больше за натуральное» подтверждена. Только потом строил сеть. Сегодня 1 500+ магазинов. Один прилавок спас миллиарды от неправильных решений.</p>
+  </div>
+
+  <div class="quiz" id="quiz6">
+    <div class="quiz-head"><span class="quiz-badge">Тест</span><span class="quiz-title">Глава 6 — PRD и разработка</span></div>
+    <div class="quiz-q" id="q6_1">
+      <div class="quiz-q-text">1. Что такое MVP по своей сути?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q6_1',false,'MVP и дешёвая версия продукта — принципиально разные концепции.')"><div class="quiz-circle"></div>Дешёвая версия продукта с минимальным функционалом</button>
+        <button class="quiz-opt" onclick="qa(this,'q6_1',true,'Отлично! MVP — инструмент проверки гипотезы с минимальными затратами. Zappos проверял одну гипотезу через фото из чужих магазинов. ВкусВилл — через один прилавок.')"><div class="quiz-circle"></div>Самый быстрый и дешёвый способ проверить ключевую гипотезу</button>
+        <button class="quiz-opt" onclick="qa(this,'q6_1',false,'MVP тестируется на реальных пользователях в реальных условиях.')"><div class="quiz-circle"></div>Красивый прототип для инвесторов</button>
+      </div>
+      <div class="quiz-fb" id="q6_1_fb"></div>
+    </div>
+    <div class="quiz-q" id="q6_2">
+      <div class="quiz-q-text">2. Зачем в PRD нужен раздел «Что мы НЕ делаем»?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q6_2',false,'Это не про объём работы, а про управление ожиданиями.')"><div class="quiz-circle"></div>Чтобы работать меньше</button>
+        <button class="quiz-opt" onclick="qa(this,'q6_2',true,'Правильно! Feature creep — постепенное расползание задачи — главный враг релизов. Явный scope out предотвращает добавление «небольших» просьб которые удваивают объём.')"><div class="quiz-circle"></div>Предотвратить feature creep и разногласия о рамках задачи</button>
+        <button class="quiz-opt" onclick="qa(this,'q6_2',false,'PRD — внутренний документ команды.')"><div class="quiz-circle"></div>Для официальной отчётности</button>
+      </div>
+      <div class="quiz-fb" id="q6_2_fb"></div>
+    </div>
+    <div class="quiz-q" id="q6_3">
+      <div class="quiz-q-text">3. ВкусВилл открыл один прилавок «Избёнка» перед строительством сети. Какой тип MVP?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q6_3',false,'Fake Door — кнопка/страница для несуществующего продукта. Прилавок был реальным.')"><div class="quiz-circle"></div>Fake Door Test</button>
+        <button class="quiz-opt" onclick="qa(this,'q6_3',false,'Wizard of Oz — когда пользователь думает что это автоматика, но за ней человек.')"><div class="quiz-circle"></div>Wizard of Oz</button>
+        <button class="quiz-opt" onclick="qa(this,'q6_3',true,'Верно! Реальный продукт минимального масштаба для проверки гипотезы. Один прилавок проверял: «Люди заплатят больше за натуральное?» Ответ — да. Только потом масштабирование.')"><div class="quiz-circle"></div>Single Feature MVP — реальный продукт минимального масштаба</button>
+      </div>
+      <div class="quiz-fb" id="q6_3_fb"></div>
+    </div>
+    <div class="quiz-score" id="quiz6_score"></div>
+  </div>
+</div>
+
+<!-- ════════ ГЛАВА 7 ════════ -->
+<div class="div"></div>
+<div class="chapter" id="ch7">
+  <div class="ch-label">07 — Команда</div>
+  <h1 class="ch-h">Управление командой<br>и <em>стейкхолдерами</em></h1>
+  <p class="ch-sub">Управлять людьми без прямой власти — главный навык PM.</p>
+
+  <div class="callout callout-dark">
+    <div class="call-icon">🏛️</div>
+    <div class="call-body"><strong>PM = мэр города, а не диктатор</strong>У мэра нет власти приказывать жителям. Зато он убеждает, договаривается, объясняет решения. PM точно так же: объясни «почему», покажи данные, создай общее понимание — и команда пойдёт за тобой добровольно.</div>
+  </div>
+
+  <h2>Матрица стейкхолдеров</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Квадрант</th><th>Влияние</th><th>Интерес</th><th>Стратегия</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Управляй тщательно</strong></td><td>Высокое</td><td>Высокий</td><td>Вовлекай постоянно, согласуй решения заранее</td><td>Инвестор, CEO, CPO</td></tr>
+        <tr><td><strong>Держи в курсе</strong></td><td>Высокое</td><td>Низкий</td><td>Регулярные краткие апдейты</td><td>Совет директоров, юристы</td></tr>
+        <tr><td><strong>Информируй</strong></td><td>Низкое</td><td>Высокий</td><td>Открытый доступ, отвечай на вопросы</td><td>Power users, пресса</td></tr>
+        <tr><td><strong>Мониторь</strong></td><td>Низкое</td><td>Низкий</td><td>Минимум взаимодействия</td><td>Регуляторы (ранняя стадия)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Роадмап — щит от хаоса</h2>
+  <div class="grid g3">
+    <div class="card card-spot"><span class="lbl">Проблема без роадмапа</span><div class="cbody">Каждый приходит с «самым срочным» запросом. Команда переключается. Ничего не доводится до конца. Фокус размыт везде и нигде.</div></div>
+    <div class="card card-blue"><span class="lbl">Решение с роадмапом</span><div class="cbody">«Это не в плане этого квартала. Вот наши приоритеты и почему они важнее». Аргументированный отказ — суперсила PM.</div></div>
+    <div class="card"><span class="lbl">Принцип</span><div class="ctitle">Живой документ</div><div class="cbody">Роадмап — не контракт. Пересматривается при изменении данных. Жёсткий неизменяемый роадмап убивает адаптивность команды.</div></div>
+  </div>
+
+  <h2>Scrum-церемонии и роль PM</h2>
+  <div class="grid g2">
+    <div class="card"><span class="lbl">Ключевые церемонии</span><ul style="padding-left:18px;margin-top:10px;"><li style="margin-bottom:7px;font-size:13px;color:var(--t2);"><strong>Sprint Planning</strong> — что делаем и почему именно это</li><li style="margin-bottom:7px;font-size:13px;color:var(--t2);"><strong>Daily Standup</strong> — что сделал, делаю, что мешает (15 мин)</li><li style="margin-bottom:7px;font-size:13px;color:var(--t2);"><strong>Sprint Review</strong> — демо результатов стейкхолдерам</li><li style="font-size:13px;color:var(--t2);"><strong>Retrospective</strong> — что улучшить в следующем спринте</li></ul></div>
+    <div class="card card-spot"><span class="lbl">Роль PM в Scrum</span><ul style="padding-left:18px;margin-top:10px;"><li style="margin-bottom:7px;font-size:13px;color:var(--t2);">Приоритизирует бэклог на основе данных и стратегии</li><li style="margin-bottom:7px;font-size:13px;color:var(--t2);">Пишет User Stories достаточно детально для оценки</li><li style="margin-bottom:7px;font-size:13px;color:var(--t2);">На Sprint Planning объясняет «зачем» каждой задачи</li><li style="font-size:13px;color:var(--t2);">Принимает готовые фичи и проверяет соответствие</li></ul></div>
+  </div>
+
+  <div class="quiz" id="quiz7">
+    <div class="quiz-head"><span class="quiz-badge">Тест</span><span class="quiz-title">Глава 7 — Команда и стейкхолдеры</span></div>
+    <div class="quiz-q" id="q7_1">
+      <div class="quiz-q-text">1. CEO просит срочно добавить фичу которой нет в роадмапе. Правильная реакция PM?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q7_1',false,'Немедленное выполнение без оценки — исполнитель, не PM. Роадмап защищает команду.')"><div class="quiz-circle"></div>Добавить в спринт — CEO есть CEO</button>
+        <button class="quiz-opt" onclick="qa(this,'q7_1',true,'Правильно! PM выясняет «зачем» и показывает трейдофф: «если добавим X — отложим Y». Совместное решение на основе данных, а не иерархии.')"><div class="quiz-circle"></div>Выяснить «зачем», показать трейдофф, принять совместное решение</button>
+        <button class="quiz-opt" onclick="qa(this,'q7_1',false,'Отказ без объяснений — конфликт. PM ведёт диалог, а не отказывает.')"><div class="quiz-circle"></div>Отказать — это нарушает roadmap</button>
+      </div>
+      <div class="quiz-fb" id="q7_1_fb"></div>
+    </div>
+    <div class="quiz-q" id="q7_2">
+      <div class="quiz-q-text">2. Инвестор — высокое влияние, высокий интерес. Как с ним работать?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q7_2',false,'Мониторинг — стратегия для низкого влияния и низкого интереса.')"><div class="quiz-circle"></div>Мониторить — минимум взаимодействия</button>
+        <button class="quiz-opt" onclick="qa(this,'q7_2',false,'Краткие апдейты — стратегия для высокого влияния + низкого интереса.')"><div class="quiz-circle"></div>Держать в курсе — краткие апдейты</button>
+        <button class="quiz-opt" onclick="qa(this,'q7_2',true,'Верно! Высокое влияние + высокий интерес = «Управляй тщательно». Вовлекай в ключевые решения, не позволяй узнавать важное последним.')"><div class="quiz-circle"></div>Управлять тщательно — вовлекать в ключевые решения</button>
+      </div>
+      <div class="quiz-fb" id="q7_2_fb"></div>
+    </div>
+    <div class="quiz-q" id="q7_3">
+      <div class="quiz-q-text">3. Что такое Sprint Retrospective?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q7_3',false,'Sprint Review — это демо стейкхолдерам. Retrospective — внутренняя встреча о процессе.')"><div class="quiz-circle"></div>Презентация результатов спринта стейкхолдерам</button>
+        <button class="quiz-opt" onclick="qa(this,'q7_3',true,'Правильно! Retrospective — внутренняя встреча: что шло хорошо, что улучшить, какие конкретные действия в следующем спринте. Инструмент непрерывного улучшения процессов.')"><div class="quiz-circle"></div>Встреча команды: что работало, что улучшить в процессе</button>
+        <button class="quiz-opt" onclick="qa(this,'q7_3',false,'Sprint Planning — планирование задач. Retrospective — о процессе работы.')"><div class="quiz-circle"></div>Планирование задач следующего спринта</button>
+      </div>
+      <div class="quiz-fb" id="q7_3_fb"></div>
+    </div>
+    <div class="quiz-score" id="quiz7_score"></div>
+  </div>
+</div>
+
+<!-- ════════ ГЛАВА 8 ════════ -->
+<div class="div"></div>
+<div class="chapter" id="ch8">
+  <div class="ch-label">08 — Запуск</div>
+  <h1 class="ch-h">Роллаут продукта<br>и <em>принятие решений</em></h1>
+  <p class="ch-sub">Запуск — это стратегия, а не случайное нажатие Deploy.</p>
+
+  <h2>Типы стратегий роллаута</h2>
+  <div class="grid g3">
+    <div class="card card-dark" style="padding:22px;"><span class="lbl" style="color:rgba(255,255,255,.3);">Высокий риск</span><div class="ctitle" style="color:#fff;">💥 Big Bang</div><div class="cbody">Все пользователи одновременно. Максимальный охват — максимальный риск. Только для небольших изменений.</div></div>
+    <div class="card card-spot" style="padding:22px;"><span class="lbl">Безопасный ★</span><div class="ctitle">📊 Phased Rollout</div><div class="cbody">1% → 5% → 25% → 100%. Мониторинг на каждом шаге. Стандарт Google, Meta, Netflix.</div></div>
+    <div class="card" style="padding:22px;"><span class="lbl">Автоматический откат</span><div class="ctitle">🐤 Canary Release</div><div class="cbody">5% рандомных пользователей. Автоматический откат при превышении error rate.</div></div>
+    <div class="card" style="padding:22px;"><span class="lbl">Тест</span><div class="ctitle">✈️ Pilot Program</div><div class="cbody">Один регион или сегмент. Feedback перед широким запуском.</div></div>
+    <div class="card card-spot" style="padding:22px;"><span class="lbl">Ажиотаж</span><div class="ctitle">⭐ Invite-Only</div><div class="cbody">Только топ-клиенты или по инвайтам. Gmail 2004, Clubhouse, Superhuman.</div></div>
+    <div class="card" style="padding:22px;"><span class="lbl">Гибкость</span><div class="ctitle">🏷️ Feature Flags</div><div class="cbody">Включение/выключение фич для конкретных пользователей без деплоя.</div></div>
+  </div>
+
+  <div class="exru">
+    <div class="exru-l">🇷🇺 Сбер 2021 — антипример Big Bang</div>
+    <p>Редизайн приложения сразу 80 млн пользователям. Реакция: 1.7 звезды в App Store за неделю. «Где кнопка переводов?!» 0.1% негатива = 80 000 злых людей одновременно. Phased rollout (1% → данные → исправить → расширить) спас бы репутацию. За чужой счёт учиться — лучший способ. 😅</p>
+  </div>
+
+  <h2>RICE-приоритизация</h2>
+  <div class="formula">RICE = (Reach × Impact × Confidence%) / Effort<span class="fnote">Reach=пользователей/квартал · Impact: 3=massive, 2=high, 1=medium · Confidence: 100/80/50% · Effort=person-months</span></div>
+
+  <div class="grid g2">
+    <div class="card"><span class="lbl">MoSCoW</span><div style="display:grid;gap:6px;margin-top:10px;"><div style="padding:8px 12px;background:rgba(45,155,138,.08);border-radius:8px;font-size:13px;color:var(--text);"><strong>Must have</strong> — без этого нет продукта</div><div style="padding:8px 12px;background:rgba(59,125,216,.08);border-radius:8px;font-size:13px;color:var(--text);"><strong>Should have</strong> — важно, не критично</div><div style="padding:8px 12px;background:var(--surface);border-radius:8px;font-size:13px;color:var(--text);"><strong>Could have</strong> — приятно иметь</div><div style="padding:8px 12px;background:rgba(192,57,43,.06);border-radius:8px;font-size:13px;color:var(--text);"><strong>Won't have</strong> — явно scope out</div></div></div>
+    <div class="card card-spot"><span class="lbl">Ошибки приоритизации</span><div style="display:grid;gap:6px;margin-top:10px;"><div style="padding:8px 12px;background:var(--card);border-radius:8px;font-size:13px;color:var(--text);"><strong>HiPPO</strong> — решает Highest Paid Person's Opinion, а не данные</div><div style="padding:8px 12px;background:var(--card);border-radius:8px;font-size:13px;color:var(--text);"><strong>Feature Factory</strong> — метрика «сколько выпустили», а не «что изменилось»</div><div style="padding:8px 12px;background:var(--card);border-radius:8px;font-size:13px;color:var(--text);"><strong>Analysis Paralysis</strong> — бесконечный сбор данных вместо действия</div></div></div>
+  </div>
+
+  <div class="quiz" id="quiz8">
+    <div class="quiz-head"><span class="quiz-badge">Тест</span><span class="quiz-title">Глава 8 — Роллаут и эксперименты</span></div>
+    <div class="quiz-q" id="q8_1">
+      <div class="quiz-q-text">1. Сбер выкатил редизайн сразу 80 млн и получил шторм негатива. Что нужно было сделать?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q8_1',false,'Дело не в качестве дизайна — а в стратегии выкатки.')"><div class="quiz-circle"></div>Лучше проработать UX перед запуском</button>
+        <button class="quiz-opt" onclick="qa(this,'q8_1',true,'Верно! Phased Rollout: 1% → данные → исправить проблемы → 5% → и так далее. Поймали бы проблемы на 800 000 пользователях, а не на 80 миллионах.')"><div class="quiz-circle"></div>Использовать Phased Rollout — 1% → 5% → 25% → 100%</button>
+        <button class="quiz-opt" onclick="qa(this,'q8_1',false,'Дополнительное тестирование помогло бы, но Big Bang при 80 млн — главная проблема.')"><div class="quiz-circle"></div>Провести больше usability-тестов</button>
+      </div>
+      <div class="quiz-fb" id="q8_1_fb"></div>
+    </div>
+    <div class="quiz-q" id="q8_2">
+      <div class="quiz-q-text">2. Фича А: Reach=1000, Impact=2, Confidence=80%, Effort=2. Фича Б: Reach=500, Impact=3, Confidence=100%, Effort=1. Что делаешь первым?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q8_2',false,'Фича А: RICE = (1000×2×0.8)/2 = 800. Нужно посчитать обе.')"><div class="quiz-circle"></div>Фича А — у неё больше охват</button>
+        <button class="quiz-opt" onclick="qa(this,'q8_2',true,'Правильно! Фича А: (1000×2×0.8)/2=800. Фича Б: (500×3×1.0)/1=1500. Фича Б выигрывает — за счёт высокого impact, 100% уверенности и низкого effort.')"><div class="quiz-circle"></div>Фича Б — её RICE score выше (1500 vs 800)</button>
+        <button class="quiz-opt" onclick="qa(this,'q8_2',false,'RICE существует именно чтобы заменить интуицию объективным расчётом.')"><div class="quiz-circle"></div>По интуиции — данных достаточно</button>
+      </div>
+      <div class="quiz-fb" id="q8_2_fb"></div>
+    </div>
+    <div class="quiz-score" id="quiz8_score"></div>
+  </div>
+</div>
+
+<!-- ════════ ГЛАВА 9 ════════ -->
+<div class="div"></div>
+<div class="chapter" id="ch9">
+  <div class="ch-label">09 — Стратегия</div>
+  <h1 class="ch-h">Продуктовая <em>стратегия</em><br>от Vision до KPI</h1>
+  <p class="ch-sub">Без стратегии — тактика это беготня в разные стороны с умным видом.</p>
+
+  <div class="callout callout-dark">
+    <div class="call-icon">🧭</div>
+    <div class="call-body"><strong>Стратегия ≠ список фич</strong>Jeff Bezos 1997: «В долгосрочной перспективе интересы клиентов и акционеров совпадают» — это стратегия. Добавление кнопки «купить в 1 клик» — тактика этой стратегии. Без стратегии тактика — красивая суета.</div>
+  </div>
+
+  <h2>Vision vs Mission</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Аспект</th><th>Vision — куда идём</th><th>Mission — как идём</th></tr></thead>
+      <tbody>
+        <tr><td>Горизонт</td><td>5–15+ лет</td><td>1–5 лет</td></tr>
+        <tr><td>Google</td><td>«Организовать всю мировую информацию»</td><td>«Предоставить доступ к информации в 1 клик»</td></tr>
+        <tr><td>Tesla</td><td>«Ускорить переход к устойчивой энергетике»</td><td>«Создавать лучшие электромобили»</td></tr>
+        <tr><td>🇷🇺 Яндекс</td><td>«Помочь людям решать задачи в жизни»</td><td>«Технологии нужные каждый день»</td></tr>
+        <tr><td>🇷🇺 Тинькофф</td><td>«Финансовый супермаркет в кармане»</td><td>«Лучший цифровой банк без офисов»</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>7 Sources of Competitive Advantage — Hamilton Helmer</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Сила</th><th>Суть</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Scale Economies</strong></td><td>С ростом объёма снижаются затраты</td><td>Amazon; 🇷🇺 Wildberries</td></tr>
+        <tr><td><strong>Network Effects</strong></td><td>Продукт ценнее с каждым пользователем</td><td>WhatsApp; 🇷🇺 ВКонтакте</td></tr>
+        <tr><td><strong>Counter-Positioning</strong></td><td>Модель которую конкурент не может скопировать</td><td>Netflix vs Blockbuster; 🇷🇺 Тинькофф vs Сбер</td></tr>
+        <tr><td><strong>Switching Costs</strong></td><td>Высокая цена смены поставщика</td><td>Salesforce; 🇷🇺 1С</td></tr>
+        <tr><td><strong>Branding</strong></td><td>Устойчивая ассоциация с ценностями</td><td>Apple; 🇷🇺 Wildberries</td></tr>
+        <tr><td><strong>Cornered Resource</strong></td><td>Эксклюзивный доступ к ценному активу</td><td>🇷🇺 Яндекс — данные 90 млн россиян в поиске</td></tr>
+        <tr><td><strong>Process Power</strong></td><td>Уникальные процессы — нельзя скопировать</td><td>Toyota Production System</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Стратегические фреймворки</h2>
+  <div class="grid g2">
+    <div class="card card-spot"><span class="lbl">Blue Ocean Strategy</span><div class="ctitle">Создай новый рынок</div><div class="cbody">Вместо конкуренции в «красном океане» — создай пространство без конкурентов. Что убрать из обязательного? Что добавить чего никогда не было? Цирк Дю Солей убрал животных, добавил театральность — создал новый рынок.</div></div>
+    <div class="card"><span class="lbl">Lean Startup</span><div class="ctitle">Build → Measure → Learn</div><div class="cbody">Короткие итерации, минимальные траты на непроверенные гипотезы. MVP — инструмент обучения. Pivot or persevere — решение на основе данных.</div></div>
+    <div class="card"><span class="lbl">Porter's Five Forces</span><div class="ctitle">Анализ рынка</div><div class="cbody">Угроза новых игроков, власть покупателей, власть поставщиков, угроза субститутов, конкуренция в отрасли. Чем сильнее силы — тем менее привлекателен рынок.</div></div>
+    <div class="card card-spot"><span class="lbl">SWOT</span><div class="ctitle">Где стоять и куда идти</div><div class="cbody">Strengths + Weaknesses (внутренние) + Opportunities + Threats (внешние). S+O = стратегические инициативы. W+T = риски для митигации.</div></div>
+  </div>
+
+  <div class="quiz" id="quiz9">
+    <div class="quiz-head"><span class="quiz-badge">Тест</span><span class="quiz-title">Глава 9 — Продуктовая стратегия</span></div>
+    <div class="quiz-q" id="q9_1">
+      <div class="quiz-q-text">1. Тинькофф создал банк без отделений. Сбер не мог скопировать не закрыв 15 000 офисов. Это какой из 7 Powers?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q9_1',false,'Network Effects — когда продукт ценнее с каждым новым пользователем. Не об этом.')"><div class="quiz-circle"></div>Network Effects</button>
+        <button class="quiz-opt" onclick="qa(this,'q9_1',true,'Точно! Counter-Positioning: новая модель которую конкурент не может скопировать без вреда себе. Это структурное преимущество — не технология, а архитектура бизнеса.')"><div class="quiz-circle"></div>Counter-Positioning</button>
+        <button class="quiz-opt" onclick="qa(this,'q9_1',false,'Scale Economies — снижение затрат с объёмом. Здесь речь о бизнес-модели.')"><div class="quiz-circle"></div>Scale Economies</button>
+      </div>
+      <div class="quiz-fb" id="q9_1_fb"></div>
+    </div>
+    <div class="quiz-q" id="q9_2">
+      <div class="quiz-q-text">2. В чём главное отличие Vision от Mission?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q9_2',false,'Всё наоборот — Vision долгосрочный, Mission операционный.')"><div class="quiz-circle"></div>Vision — операционный план, Mission — долгосрочная мечта</button>
+        <button class="quiz-opt" onclick="qa(this,'q9_2',true,'Верно! Vision = долгосрочная мечта (5–15+ лет). Mission = конкретный путь к ней (1–5 лет). Vision вдохновляет, Mission направляет ежедневные решения.')"><div class="quiz-circle"></div>Vision — долгосрочная мечта (5–15 лет), Mission — конкретный путь (1–5 лет)</button>
+        <button class="quiz-opt" onclick="qa(this,'q9_2',false,'Vision и Mission — разные инструменты стратегии с разными горизонтами.')"><div class="quiz-circle"></div>Vision и Mission — одно и то же</button>
+      </div>
+      <div class="quiz-fb" id="q9_2_fb"></div>
+    </div>
+    <div class="quiz-q" id="q9_3">
+      <div class="quiz-q-text">3. Какая из стратегий предполагает создание нового рыночного пространства вместо конкуренции с существующими игроками?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt" onclick="qa(this,'q9_3',false,'Porter's Five Forces — инструмент анализа существующего рынка, не создания нового.')"><div class="quiz-circle"></div>Porter's Five Forces</button>
+        <button class="quiz-opt" onclick="qa(this,'q9_3',false,'SWOT — инструмент анализа сильных и слабых сторон, не создания новых рынков.')"><div class="quiz-circle"></div>SWOT Analysis</button>
+        <button class="quiz-opt" onclick="qa(this,'q9_3',true,'Верно! Blue Ocean Strategy: создай рыночное пространство где нет конкурентов вместо борьбы в «красном океане». Цирк Дю Солей, Nintendo Wii, Cirque du Soleil — классические примеры.')"><div class="quiz-circle"></div>Blue Ocean Strategy</button>
+      </div>
+      <div class="quiz-fb" id="q9_3_fb"></div>
+    </div>
+    <div class="quiz-score" id="quiz9_score"></div>
+  </div>
+</div>
+
+
 <!-- ════ PRACTICE BLOCK ════ -->
 <div class="div"></div>
 <div class="chapter" id="ch10">
@@ -1201,6 +1576,24 @@ blockquote cite{font-style:normal;font-size:11px;color:var(--blue);display:block
 </div>
 
 <!-- ════ BOOKS ════ -->
+
+<!-- ════════ ГЛАВА 11 — КУРСЫ ════════ -->
+<div class="div"></div>
+<div class="chapter" id="ch11">
+  <div class="ch-label">11 — Ресурсы</div>
+  <h1 class="ch-h">Топ 8 курсов по<br><em>Product Management</em></h1>
+  <p class="ch-sub">Этот курс — теоретическая база. Для практики, менторов и нетворка — выбери один из списка.</p>
+  <div class="course-grid">
+    <div class="course-card"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:10px;background:rgba(59,125,216,.1);color:var(--blue);">Сертификат</span><h4>PM Certification</h4><div class="platform-txt">Product School</div><p>Преподаватели — PM из Amazon, Google, Salesforce. 8 недель. Самый узнаваемый сертификат в индустрии.</p><div class="price-txt">~$4 499 · 8 недель</div></div>
+    <div class="course-card"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:10px;background:rgba(90,106,130,.1);color:var(--t2);">Продвинутый</span><h4>Reforge Programs</h4><div class="platform-txt">Reforge</div><p>Для senior PM. Growth Loops, Retention, Advanced Strategy. Сильнейший нетворкинг. Требует 2+ лет опыта.</p><div class="price-txt">~$2 995/год · Cohort-based</div></div>
+    <div class="course-card"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:10px;background:rgba(59,125,216,.1);color:var(--blue);">Академический</span><h4>Product Management: Design to Launch</h4><div class="platform-txt">Harvard Online</div><p>Академический фундамент, case-study методология. Сильный бренд для резюме.</p><div class="price-txt">~$1 750 · 8 недель</div></div>
+    <div class="course-card"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:10px;background:rgba(45,155,138,.1);color:var(--teal);">Бюджетный</span><h4>PM Specialization</h4><div class="platform-txt">Coursera (UVA Darden)</div><p>5 курсов от University of Virginia. Customer research, ideation, validation, metrics, launch.</p><div class="price-txt">~$50/мес (Coursera Plus)</div></div>
+    <div class="course-card"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:10px;background:rgba(45,155,138,.1);color:var(--teal);">Дёшево</span><h4>Become a Product Manager</h4><div class="platform-txt">Udemy (Cole Mercer)</div><p>13+ часов. Лучший по цена/качество для старта. Часто по скидке за $15.</p><div class="price-txt">~$15–20 со скидкой</div></div>
+    <div class="course-card"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:10px;background:rgba(59,125,216,.1);color:var(--blue);">С гарантией</span><h4>Product Management Program</h4><div class="platform-txt">CareerFoundry</div><p>Job-ready с ментором. Гарантия возврата денег если не найдёшь работу за 6 месяцев.</p><div class="price-txt">~$6 500 · 5–8 месяцев</div></div>
+    <div class="course-card"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:10px;background:rgba(90,106,130,.1);color:var(--t2);">Топ</span><h4>Product Leadership Certificate</h4><div class="platform-txt">UC Berkeley Extension</div><p>Для тех кто метит в CPO/VP Product. Silicon Valley нетворк.</p><div class="price-txt">~$5 000–8 000</div></div>
+    <div class="course-card"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:10px;background:rgba(45,155,138,.1);color:var(--teal);">Новый 2026</span><h4>AI Product Management</h4><div class="platform-txt">Microsoft / Coursera</div><p>Самая горячая специализация 2025–2026. AI-driven product expertise за 3 месяца.</p><div class="price-txt">~$49/мес · 3 месяца</div></div>
+  </div>
+</div>
 <div class="div"></div>
 <div class="chapter" id="ch12">
   <div class="ch-label">12 — Библиотека</div>
